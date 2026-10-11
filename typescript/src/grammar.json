@@ -12000,8 +12000,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "STRING",
-                  "value": "symbol"
+                  "type": "SYMBOL",
+                  "name": "predefined_type"
                 },
                 "named": true,
                 "value": "identifier"
@@ -12039,8 +12039,8 @@
               {
                 "type": "ALIAS",
                 "content": {
-                  "type": "STRING",
-                  "value": "symbol"
+                  "type": "SYMBOL",
+                  "name": "predefined_type"
                 },
                 "named": true,
                 "value": "identifier"
@@ -14646,10 +14646,6 @@
     [
       "optional_tuple_parameter",
       "primary_type"
-    ],
-    [
-      "optional_tuple_parameter",
-      "predefined_type"
     ],
     [
       "rest_pattern",
