@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Run the oracle replay as a Rust integration test (`tests/oracle.rs`) under `cargo test` instead of Go, and check the
+  ABI pin and the manifest versions in `tests/manifests.rs`. Regenerating the oracle verdicts is now a manual workflow.
+- Drop the Node, Python, Go and Swift binding test steps and the `abi`, `versions` and separate vendored-check jobs from
+  CI. The parse of the example repositories runs once, on Linux.
+- Document that the consumers are Rust programs that depend on a git tag, and that go-treesitter is frozen at v1.0.0
+  (ADR-0002). Add the README section "Using from Rust", including the shared C symbol with the upstream crate.
+
 ## [3.1.0] - 2026-11-23
 
 ### Changed

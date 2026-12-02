@@ -5,9 +5,9 @@ Owner-maintained tree-sitter grammars for TypeScript and TSX, continued independ
 `docs/decisions/ADR-0001-continue-from-upstream.md` for the baseline (kept as a local `refs/upstream/` ref); later
 upstream changes are adopted only deliberately.
 
-`go-treesitter` records its grammar commit and CLI pins in `tools/gen/pins.json`. Propose this repository's latest
-release tag in a separate PR under go-treesitter ADR-0024 rule 7, with a comparison against its current pin and
-owner approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI.
+Consumers are Rust programs that depend on this repository by git tag
+(`docs/decisions/ADR-0002-rust-consumers-and-lean-ci.md`). go-treesitter is frozen at v1.0.0 on its old pins and takes
+nothing from this repository.
 
 ## Rules
 
@@ -24,13 +24,13 @@ owner approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI
 - The ABI pin is `ci/tree-sitter-abi.txt`; the CI generate command and the CMake default read it. The `build` scripts in
   `typescript/package.json` and `tsx/package.json` repeat the CI generate command with it, and `tests/manifests.rs`
   (run by `cargo test`) checks them and both `parser.c`: change them together. Binding runtime lower bounds are in the
-  binding manifests; py-tree-sitter's Python floor sets `requires-python`, the `cp` abi3 wheel tag and `Py_LIMITED_API` (`setup.py`)
-  together. Changing the ABI or a runtime lower bound needs the owner's approval and a major release.
+  binding manifests; py-tree-sitter's Python floor sets `requires-python`, the `cp` abi3 wheel tag and
+  `Py_LIMITED_API` (`setup.py`) together. Changing the ABI or a runtime lower bound needs the owner's approval and a
+  major release.
 - `third_party/tree-sitter-javascript/` (`grammar.js`, the generation input, and `queries/`) is copied unchanged from a
-  release tag of `wotjr1649/tree-sitter-javascript` (latest: `gh release view -R wotjr1649/tree-sitter-javascript`),
-  within go-treesitter ADR-0024 7.7. Never edit it; replacing it changes its
-  source and SHA-256s in `NOTICE` and the CI check together, and the tsx main lexer must stay below the
-  optimize-off pragma threshold.
+  release tag of `wotjr1649/tree-sitter-javascript` (latest: `gh release view -R wotjr1649/tree-sitter-javascript`).
+  Never edit it; replacing it changes its source and SHA-256s in `NOTICE` and the CI check together, and the tsx main
+  lexer must stay below the optimize-off pragma threshold.
 - `tree-sitter test` runs `test/corpus`; `tsx` has no corpus directory of its own. A case runs with the `typescript`
   grammar unless its `:language(...)` attributes name grammars; a case that names `typescript` and `tsx` runs with both.
 - CI parses every `.ts`/`.tsx` file of the example repositories pinned in `test/examples/repos.txt`
@@ -55,7 +55,12 @@ owner approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI
   `Cargo.lock`, `pyproject.toml`, `CMakeLists.txt`, `common/common.mak`, `tree-sitter.json` `metadata.version`) and
   the latest `CHANGELOG.md` release heading (`tests/manifests.rs` checks all), and regenerates both `parser.c`,
   which embed `metadata.version`. Fix PRs change none of them.
-- Keep the grammar names `typescript` and `tsx` and the C symbols `tree_sitter_typescript` and `tree_sitter_tsx`.
+- Keep the grammar names `typescript` and `tsx` and the C symbols `tree_sitter_typescript` and `tree_sitter_tsx`. The
+  symbol clash with the upstream crate is handled by the README section "Using from Rust", not by renaming.
+- CI covers what protects grammar quality for Rust consumers: the generated-file check, `tree-sitter test`,
+  `cargo test` (oracle replay, ABI and version agreement), lint, fuzz, the example parse and the node types contract.
+  Binding test jobs for other languages, benchmark jobs and cache housekeeping workflows stay out (ADR-0002). The
+  oracle's verdict generator runs by hand (`workflow_dispatch`).
 - A fix starts from a failing case (corpus test or oracle case) and cites its evidence. Existing corpus tests keep
   passing unless the change alters them on purpose and says why.
 - Keep every copyright line in `LICENSE` and the attribution in `NOTICE` (MIT).

@@ -25,6 +25,35 @@ References
 
 - [TypeScript Language Spec](https://github.com/microsoft/TypeScript/blob/main/doc/spec-ARCHIVED.md)
 
+## Using from Rust
+
+Depend on a release tag:
+
+```toml
+[dependencies]
+tree-sitter = "0.27"
+tree-sitter-typescript = { git = "https://github.com/wotjr1649/tree-sitter-typescript", tag = "v3.1.0" }
+```
+
+```rust
+let mut parser = tree_sitter::Parser::new();
+parser.set_language(&tree_sitter_typescript::LANGUAGE_TSX.into()).unwrap(); // or LANGUAGE_TYPESCRIPT
+```
+
+Use the latest tag from the [releases](https://github.com/wotjr1649/tree-sitter-typescript/releases).
+
+Cargo fetches the full repository history for a git dependency, not only the tag. In CI, cache `~/.cargo/git`.
+
+**Warning: one crate per binary.** This crate exports the same C symbols (`tree_sitter_typescript` and
+`tree_sitter_tsx`) as the original upstream crate `tree-sitter-typescript`. Verified on 2026-12-02: linking both into
+one binary gives no link error, and both `LANGUAGE` constants resolve to the same parser, so one grammar is silently
+replaced. Keep exactly one of them in the dependency graph. In CI, `cargo tree -i tree-sitter-typescript` fails with
+"specification ... is ambiguous" when two are present, and `cargo tree --duplicates` lists both:
+
+```sh
+cargo tree -i tree-sitter-typescript
+```
+
 ## Go
 
 Install the Go bindings with:
