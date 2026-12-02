@@ -18,6 +18,9 @@ require("tree-sitter-typescript").tsx; // TSX grammar
 
 For Javascript files with [flow] type annotations you can use the `tsx` parser.
 
+The Go, Node, Python and Swift binding files stay as generated templates; CI tests only the Rust binding
+([ADR-0002](docs/decisions/ADR-0002-rust-consumers-and-lean-ci.md)).
+
 [tree-sitter]: https://github.com/tree-sitter/tree-sitter
 [flow]: https://flow.org/en/
 
@@ -32,7 +35,7 @@ Depend on a release tag:
 ```toml
 [dependencies]
 tree-sitter = "0.27"
-tree-sitter-typescript = { git = "https://github.com/wotjr1649/tree-sitter-typescript", tag = "v3.1.0" }
+tree-sitter-typescript = { git = "https://github.com/wotjr1649/tree-sitter-typescript", tag = "vX.Y.Z" }
 ```
 
 ```rust
@@ -40,7 +43,7 @@ let mut parser = tree_sitter::Parser::new();
 parser.set_language(&tree_sitter_typescript::LANGUAGE_TSX.into()).unwrap(); // or LANGUAGE_TYPESCRIPT
 ```
 
-Use the latest tag from the [releases](https://github.com/wotjr1649/tree-sitter-typescript/releases).
+Replace `vX.Y.Z` with the latest tag from the [releases](https://github.com/wotjr1649/tree-sitter-typescript/releases).
 
 Cargo fetches the full repository history for a git dependency, not only the tag. In CI, cache `~/.cargo/git`.
 
@@ -52,14 +55,6 @@ replaced. Keep exactly one of them in the dependency graph. In CI, `cargo tree -
 
 ```sh
 cargo tree -i tree-sitter-typescript
-```
-
-## Go
-
-Install the Go bindings with:
-
-```sh
-go get github.com/wotjr1649/tree-sitter-typescript/v3/bindings/go@v3.0.0
 ```
 
 If you are upgrading from v2, see the [v3 migration guide](docs/migrating-from-2.0.md).
