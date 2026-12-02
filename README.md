@@ -1,24 +1,18 @@
 # tree-sitter-typescript
 
-[![CI][ci]](https://github.com/tree-sitter/tree-sitter-typescript/actions/workflows/ci.yml)
+[![CI][ci]](https://github.com/wotjr1649/tree-sitter-typescript/actions/workflows/ci.yml)
 [![discord][discord]](https://discord.gg/w7nTvsVJhm)
 [![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
-[![crates][crates]](https://crates.io/crates/tree-sitter-typescript)
-[![npm][npm]](https://www.npmjs.com/package/tree-sitter-typescript)
-[![pypi][pypi]](https://pypi.org/project/tree-sitter-typescript)
 
 TypeScript and TSX grammars for [tree-sitter][].
 
-Because TSX and TypeScript are actually two different dialects, this module defines two grammars. Require them as follows:
-
-```js
-require("tree-sitter-typescript").typescript; // TypeScript grammar
-require("tree-sitter-typescript").tsx; // TSX grammar
-```
+Because TSX and TypeScript are actually two different dialects, this repository defines two grammars,
+`typescript` and `tsx`.
 
 For Javascript files with [flow] type annotations you can use the `tsx` parser.
 
-The Go, Node, Python and Swift binding files stay as generated templates; CI tests only the Rust binding
+It is not published to package registries; the `tree-sitter-typescript` packages on crates.io, npm and PyPI belong
+to the original repository. The Go, Node, Python and Swift binding files stay as generated templates; CI tests only the Rust binding
 ([ADR-0002](docs/decisions/ADR-0002-rust-consumers-and-lean-ci.md)).
 
 [tree-sitter]: https://github.com/tree-sitter/tree-sitter
@@ -70,9 +64,6 @@ retain tokens that ended at an earlier range boundary. This behavior also occurs
 Grammar PR authors can compare committed parsers against `origin/main`
 with the [incremental parsing benchmark](test/perf/README.md).
 
-[ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter/tree-sitter-typescript/ci.yml?logo=github&label=CI
+[ci]: https://img.shields.io/github/actions/workflow/status/wotjr1649/tree-sitter-typescript/ci.yml?branch=main&logo=github&label=CI
 [discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
 [matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
-[npm]: https://img.shields.io/npm/v/tree-sitter-typescript?logo=npm
-[crates]: https://img.shields.io/crates/v/tree-sitter-typescript?logo=rust
-[pypi]: https://img.shields.io/pypi/v/tree-sitter-typescript?logo=pypi&logoColor=ffd242
