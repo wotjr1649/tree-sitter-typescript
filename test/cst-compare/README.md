@@ -39,12 +39,14 @@ for each invocation. Results go to `build/cst-compare/results/<run-name>/`.
 By default the baseline provides the fixed corpus, oracle, tracked
 examples and external example pins. It also provides the compiler from
 `oracle/package-lock.json` and the comparison runtime from
-`oracle/replay/go.mod` and `go.sum`. Pass `--inputs-ref` to fix these to a
+`test/cst-compare/runtime/go.mod` and `go.sum`. Pass `--inputs-ref` to fix these to a
 different Git revision for comparisons across multiple releases. Both
 parsers receive the same inputs and share the runtime and syntax checker.
 The runtime must support both parser ABIs. Choose an input ref with
-`oracle/run.mjs`, `oracle/replay/go.mod` and its `go.sum`. The
-`v1.0.0` tag predates these files. Use `v2.0.0` or a later input ref.
+`oracle/run.mjs` and the runtime pin. Revisions before the Rust oracle
+replay keep the pin in `oracle/replay/go.mod` and `go.sum`, which the runner
+also reads. The `v1.0.0` tag predates these files. Use `v2.0.0` or a later
+input ref.
 
 The runner includes new corpus and oracle sources from the compared
 revisions and runs unqualified corpus cases with both grammars. It keeps

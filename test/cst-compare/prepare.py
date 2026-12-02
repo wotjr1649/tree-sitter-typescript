@@ -78,12 +78,20 @@ def prepare_example(cache, pin):
     print(f'{name}: {len(expected)} example files', flush=True)
 
 
+def runtime_pin(root):
+    """The folder with go.mod and go.sum that pin the runtime; revisions before the Rust replay kept them in oracle/replay."""
+    for folder in ('test/cst-compare/runtime', 'oracle/replay'):
+        if (root / folder / 'go.mod').is_file():
+            return root / folder
+    raise ValueError('Missing Tree-sitter runtime pin: no go.mod in test/cst-compare/runtime or oracle/replay')
+
+
 def runtime(cache, root):
-    replay = root / 'oracle/replay'
+    replay = runtime_pin(root)
     match = re.search(rf'^\s*(?:require\s+)?{re.escape(RUNTIME_MODULE)} (v\S+)$',
                       (replay / 'go.mod').read_text(encoding='utf-8'), re.M)
     if not match:
-        raise ValueError('Missing Tree-sitter runtime pin in oracle/replay/go.mod')
+        raise ValueError(f'Missing Tree-sitter runtime pin in {replay.name}/go.mod')
     version = match[1]
     env = dict(os.environ, GOMODCACHE=str(cache / 'gomodcache'), GOCACHE=str(cache / 'gocache'),
                GOWORK='off', GOTOOLCHAIN='local')
@@ -93,7 +101,7 @@ def runtime(cache, root):
     sums = set((replay / 'go.sum').read_text(encoding='utf-8').splitlines())
     if not {f"{RUNTIME_MODULE} {version} {info['Sum']}",
             f"{RUNTIME_MODULE} {version}/go.mod {info['GoModSum']}"} <= sums:
-        raise ValueError('Runtime does not match the replay checksums')
+        raise ValueError('Runtime does not match the go.sum checksums')
     return Path(info['Dir']), version, info['Sum']
 
 
