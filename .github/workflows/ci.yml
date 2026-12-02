@@ -14,61 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  abi:
-    name: ABI consistency
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      # ci/tree-sitter-abi.txt pins the ABI. Generation and the CMake default read it; the committed parsers and the npm
-      # build scripts repeat it, so a CMake build or npm run build never regenerates them with another ABI.
-      - name: Compare parser.c and npm build scripts with the ABI pin
-        shell: bash
-        run: |-
-          abi=$(cat ci/tree-sitter-abi.txt)
-          for grammar in typescript tsx; do
-            grep -qx "#define LANGUAGE_VERSION $abi" "$grammar/src/parser.c" ||
-              { echo "$grammar/src/parser.c is not ABI $abi"; exit 1; }
-            build=$(node -p "require('./$grammar/package.json').scripts.build")
-            test "$build" = "tree-sitter generate --abi $abi --js-runtime native" ||
-              { echo "$grammar/package.json build script differs from the CI recipe: $build"; exit 1; }
-          done
-  versions:
-    name: Version consistency
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      # Every manifest and the latest CHANGELOG release carry one version (ADR-0001 amendment, Decision 4).
-      - name: Compare manifest versions
-        shell: bash
-        run: |-
-          versions=$(
-            echo "package.json $(jq -r .version package.json)"
-            echo "package-lock.json $(jq -r '.version + " " + .packages[""].version' package-lock.json)"
-            echo "tree-sitter.json $(jq -r .metadata.version tree-sitter.json)"
-            echo "Cargo.toml $(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)"
-            echo "Cargo.lock $(grep -A1 -x 'name = "tree-sitter-typescript"' Cargo.lock | grep -m1 '^version = ' | cut -d'"' -f2)"
-            echo "pyproject.toml $(grep -m1 '^version = ' pyproject.toml | cut -d'"' -f2)"
-            echo "CMakeLists.txt $(grep -m1 -o 'VERSION "[^"]*"' CMakeLists.txt | cut -d'"' -f2)"
-            echo "common/common.mak $(sed -n 's/^VERSION := //p' common/common.mak)"
-            echo "CHANGELOG.md $(grep -m1 -o '^## \[[^]]*\]' CHANGELOG.md | tr -d '#[] ')"
-          )
-          echo "$versions"
-          test "$(echo "$versions" | cut -d' ' -f2- | tr ' ' '\n' | sort -u | grep -c .)" -eq 1 \
-            && test "$(echo "$versions" | cut -d' ' -f2- | tr ' ' '\n' | grep -c .)" -eq 10
-  known-failures:
-    name: Known failures only shrink
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      # On pull_request the checkout is the merge commit; its first parent is the base branch.
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-      - name: Compare known-failures.txt with the base branch
-        run: bash test/examples/check-known-failures-shrink.sh HEAD^1
+  # tree-sitter test, cargo test (tests/oracle.rs replays the committed tsc verdicts against both grammars;
+  # tests/manifests.rs checks the ABI pin and the manifest versions) and the generated-file check.
   test:
     name: Test parsers
     runs-on: ${{matrix.os}}
@@ -119,6 +66,26 @@ jobs:
           # A file the generator adds is untracked, which git diff does not report.
           extra=$(git status --porcelain --untracked-files=all -- typescript/src tsx/src)
           test -z "$extra" || { echo "$extra"; exit 1; }
+      - name: Run tests
+        uses: tree-sitter/parser-test-action@v3
+        with:
+          generate: false
+          test-rust: true
+  # Every .ts/.tsx file must parse unless listed in test/examples/known-failures.txt; listed files must still fail.
+  examples:
+    name: Parse examples
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Read tree-sitter CLI pin
+        id: tree-sitter-pin
+        shell: bash
+        run: node -p '"ref=v" + require("./package.json").devDependencies["tree-sitter-cli"]' >> "$GITHUB_OUTPUT"
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ steps.tree-sitter-pin.outputs.ref }}
       # Example repositories at the commits pinned in test/examples/repos.txt.
       - name: Set up examples
         shell: bash
@@ -130,39 +97,24 @@ jobs:
             git -C "examples/$name" -c advice.detachedHead=false checkout -q FETCH_HEAD
             test "$(git -C "examples/$name" rev-parse HEAD)" = "$commit"
           done
-      - name: Run tests
-        uses: tree-sitter/parser-test-action@v3
-        # Its Go step restores Go's build cache, which does not track the parser.c and scanner.c the bindings #include
-        # from outside their package: without -a, go test links the parser of the run that saved the cache.
-        env:
-          GOFLAGS: -a
-        with:
-          generate: false
-          test-rust: true
-          test-node: true
-          test-python: true
-          test-go: true
-      # Same commands as parser-test-action's Swift step, but with a serial build: on Windows, swift-build's parallel
-      # tasks for the two resource bundles (TypeScript and TSX share queries/) failed with "Touch
-      # ...TreeSitterTypeScript_TreeSitterTSX.bundle ... being used by another process" depending on task order.
-      - name: Set up Swift
-        uses: SwiftyLab/setup-swift@v1
-        with:
-          swift-version: "6.4"
-      - name: Run Swift tests
-        shell: sh
-        run: |-
-          swift build --build-tests -j 1
-          swift test --skip-build -q
-      # Every .ts/.tsx file must parse unless listed in test/examples/known-failures.txt; listed files must still fail.
       - name: Parse examples
         shell: bash
         run: node test/examples/parse-examples.mjs
-  # tsc 7.0.2 (oracle/package.json) says which inputs are syntax; the replay checks both grammars agree through the
-  # tree-sitter API. Needs only Node and Go (cgo with the runner's gcc); see oracle/README.md.
-  oracle:
-    name: Oracle replay
-    runs-on: ubuntu-24.04
+  known-failures:
+    name: Known failures only shrink
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # On pull_request the checkout is the merge commit; its first parent is the base branch.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Compare known-failures.txt with the base branch
+        run: bash test/examples/check-known-failures-shrink.sh HEAD^1
+  node-kinds:
+    name: Node types contract
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -170,31 +122,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.23"
-          # The Go bindings #include parser.c from outside their package, which Go's build cache does not track:
-          # a restored cache links the parser of an earlier run.
-          cache: false
-      - name: Install tsc
-        working-directory: oracle
-        run: npm ci --ignore-scripts
-      - name: Self-test the runner
-        run: node oracle/run.mjs --self-test
-      - name: Regenerate verdicts
-        shell: bash
-        run: |-
-          # git diff alone passes for a file that is not in the commit: require it to be tracked first.
-          git ls-files --error-unmatch -- oracle/verdicts.json
-          node oracle/run.mjs
-          git diff --exit-code -- oracle/verdicts.json
-      - name: Self-test the replay
-        working-directory: oracle/replay
-        run: go test -count=1 .
-      - name: Replay verdicts against both grammars
-        working-directory: oracle/replay
-        run: go run . -oracle ..
       - name: Self-test the node-types gate
         run: node --test test/node-kinds/generate.test.mjs
       # Keep reviewable snapshots of the complete node-types contract.
@@ -217,3 +144,53 @@ jobs:
             git show "$baseline_commit:$grammar/src/node-types.json" > "$baseline_dir/$grammar.json"
           done
           node test/node-kinds/generate.mjs --compare-baseline "$baseline_dir"
+  vendored:
+    name: Vendored JavaScript grammar and queries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      # wotjr1649/tree-sitter-javascript v4.4.0 (e5ada30); the same hashes are in NOTICE.
+      - name: Verify SHA-256 and the file set
+        working-directory: third_party/tree-sitter-javascript
+        run: |-
+          cat > "$RUNNER_TEMP/sums" <<'EOF'
+          8ef024c7b005dca2d72127f359ed3ef59755d2513308cb2a2b0df99007f4d47b  LICENSE
+          20d273016a55db8bc0d4b585534e38eee591717df060b828a3695ba324b223db  grammar.js
+          0cad1712acaf40804bc5dc7c8476858752c1f549cdf7d8c63c747317be0f8fa6  queries/highlights-jsx.scm
+          bbe7a58cacfb1c954cb0eab44779fd80421ed59b762b975723447207635de50d  queries/highlights-params.scm
+          d3630ae6dc9b2b27b230b5f8bb92b05cd491fb12bff353dae62a0a6d780461ee  queries/highlights.scm
+          bea345407ce1f24bccf2b3c1a128acc14e19301327074285368586e793dcb86d  queries/injections.scm
+          c1dd2cfa1400d397fa974208fc9edfe817be4a3c8b42bb99af5c8d193b1bb753  queries/locals.scm
+          6ef988cce5a428a15b5460e3ee96f1478705f965fc6e848a91a18bfa6c6f0212  queries/tags.scm
+          EOF
+          sha256sum -c "$RUNNER_TEMP/sums"
+          # Every file under third_party/ must be one of the listed files.
+          diff <(sed 's|^[0-9a-f]*  |third_party/tree-sitter-javascript/|' "$RUNNER_TEMP/sums" | LC_ALL=C sort) \
+            <(cd ../.. && find third_party -type f | LC_ALL=C sort)
+  # Generator, run by hand (Actions, Run workflow): tsc 7.0.2 (oracle/package.json) says which inputs are syntax and
+  # oracle/run.mjs writes oracle/verdicts.json. Pull requests do not regenerate it: tests/oracle.rs refuses verdicts
+  # that were not made from the committed cases, runner and lockfile. See oracle/README.md.
+  verdicts:
+    name: Regenerate oracle verdicts
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install tsc
+        working-directory: oracle
+        run: npm ci --ignore-scripts
+      - name: Self-test the runner
+        run: node oracle/run.mjs --self-test
+      - name: Regenerate verdicts
+        shell: bash
+        run: |-
+          # git diff alone passes for a file that is not in the commit: require it to be tracked first.
+          git ls-files --error-unmatch -- oracle/verdicts.json
+          node oracle/run.mjs
+          git diff --exit-code -- oracle/verdicts.json

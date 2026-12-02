@@ -22,9 +22,9 @@ owner approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI
   regenerate, compare full CSTs on the fixed inputs and record generated-code differences. Identical trees are a patch
   release; otherwise follow the SemVer rules below.
 - The ABI pin is `ci/tree-sitter-abi.txt`; the CI generate command and the CMake default read it. The `build` scripts in
-  `typescript/package.json` and `tsx/package.json` repeat the CI generate command with it, and the CI `abi` job checks
-  them and both `parser.c`: change them together. Binding runtime lower bounds are in the binding manifests;
-  py-tree-sitter's Python floor sets `requires-python`, the `cp` abi3 wheel tag and `Py_LIMITED_API` (`setup.py`)
+  `typescript/package.json` and `tsx/package.json` repeat the CI generate command with it, and `tests/manifests.rs`
+  (run by `cargo test`) checks them and both `parser.c`: change them together. Binding runtime lower bounds are in the
+  binding manifests; py-tree-sitter's Python floor sets `requires-python`, the `cp` abi3 wheel tag and `Py_LIMITED_API` (`setup.py`)
   together. Changing the ABI or a runtime lower bound needs the owner's approval and a major release.
 - `third_party/tree-sitter-javascript/` (`grammar.js`, the generation input, and `queries/`) is copied unchanged from a
   release tag of `wotjr1649/tree-sitter-javascript` (latest: `gh release view -R wotjr1649/tree-sitter-javascript`),
@@ -53,8 +53,8 @@ owner approval. go-treesitter regenerates `src/parser.c` with its own pinned CLI
   - PATCH: build, tooling and documentation changes, and a CLI-pin move with identical trees.
 - The release PR sets the release version in every manifest (`package.json`, `package-lock.json`, `Cargo.toml`,
   `Cargo.lock`, `pyproject.toml`, `CMakeLists.txt`, `common/common.mak`, `tree-sitter.json` `metadata.version`) and
-  the latest `CHANGELOG.md` heading (CI job `versions` checks all), and regenerates both `parser.c`, which embed
-  `metadata.version`. Fix PRs change none of them.
+  the latest `CHANGELOG.md` release heading (`tests/manifests.rs` checks all), and regenerates both `parser.c`,
+  which embed `metadata.version`. Fix PRs change none of them.
 - Keep the grammar names `typescript` and `tsx` and the C symbols `tree_sitter_typescript` and `tree_sitter_tsx`.
 - A fix starts from a failing case (corpus test or oracle case) and cites its evidence. Existing corpus tests keep
   passing unless the change alters them on purpose and says why.

@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 from contract import compare_contract, node_types, self_test
 from inputs import EXT, example_inputs, inputs, known_failures
 from native import LANGUAGES, Edit, Runtime, build_grammar, build_runtime, digest, generate, pinned_cli, point
-from prepare import BUILD, pins, prepare, revision, snapshot
+from prepare import BUILD, pins, prepare, revision, runtime_pin, snapshot
 from reduce import minimize
 from regressions import MANIFEST, edit_source, included_ranges, regression_inputs
 from syntax import Tsc
@@ -291,9 +291,12 @@ def run(args, cache, dest):
         except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as error:
             raise SystemExit(f'{argument} ({label}): {error}') from None
 
-    for path in ('oracle/run.mjs', 'oracle/replay/go.mod'):
-        if not (input_root / path).is_file():
-            raise SystemExit(f"--inputs-ref {refs['inputs']!r}: missing {path}")
+    if not (input_root / 'oracle/run.mjs').is_file():
+        raise SystemExit(f"--inputs-ref {refs['inputs']!r}: missing oracle/run.mjs")
+    try:
+        runtime_pin(input_root)
+    except ValueError as error:
+        raise SystemExit(f"--inputs-ref {refs['inputs']!r}: {error}") from None
 
     example_pins = list(pins(input_root))
     selected_examples = example_set(cache, input_root, example_pins)
