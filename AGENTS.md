@@ -21,12 +21,10 @@ nothing from this repository.
   tracks the latest stable tree-sitter release (`gh release view -R tree-sitter/tree-sitter`). Move it in its own PR:
   regenerate, compare full CSTs on the fixed inputs and record generated-code differences. Identical trees are a patch
   release; otherwise follow the SemVer rules below.
-- The ABI pin is `ci/tree-sitter-abi.txt`; the CI generate command and the CMake default read it. The `build` scripts in
+- The ABI pin is `ci/tree-sitter-abi.txt`; the CI generate command reads it. The `build` scripts in
   `typescript/package.json` and `tsx/package.json` repeat the CI generate command with it, and `tests/manifests.rs`
-  (run by `cargo test`) checks them and both `parser.c`: change them together. Binding runtime lower bounds are in the
-  binding manifests; py-tree-sitter's Python floor sets `requires-python`, the `cp` abi3 wheel tag and
-  `Py_LIMITED_API` (`setup.py`) together. Changing the ABI or a runtime lower bound needs the owner's approval and a
-  major release.
+  (run by `cargo test`) checks them and both `parser.c`: change them together. Changing the ABI or the
+  tree-sitter runtime lower bound in `Cargo.toml` needs the owner's approval and a major release.
 - `third_party/tree-sitter-javascript/` (`grammar.js`, the generation input, and `queries/`) is copied unchanged from a
   release tag of `wotjr1649/tree-sitter-javascript` (latest: `gh release view -R wotjr1649/tree-sitter-javascript`).
   Never edit it; replacing it changes its source and SHA-256s in `NOTICE` and the CI check together, and the tsx main
@@ -52,14 +50,16 @@ nothing from this repository.
     is an error before and after (`ERROR` and `MISSING` included), and tree-identical performance work.
   - PATCH: build, tooling and documentation changes, and a CLI-pin move with identical trees.
 - The release PR sets the release version in every manifest (`package.json`, `package-lock.json`, `Cargo.toml`,
-  `Cargo.lock`, `pyproject.toml`, `CMakeLists.txt`, `common/common.mak`, `tree-sitter.json` `metadata.version`) and
+  `Cargo.lock`, `tree-sitter.json` `metadata.version`) and
   the latest `CHANGELOG.md` release heading (`tests/manifests.rs` checks all), and regenerates both `parser.c`,
   which embed `metadata.version`. Fix PRs change none of them.
 - Keep the grammar names `typescript` and `tsx` and the C symbols `tree_sitter_typescript` and `tree_sitter_tsx`. The
   symbol clash with the upstream crate is handled by the README section "Using from Rust", not by renaming.
 - CI covers what protects grammar quality for Rust consumers: the generated-file check, `tree-sitter test`,
   `cargo test` (oracle replay, ABI and version agreement), lint, fuzz, the example parse and the node types contract.
-  Binding test jobs for other languages, benchmark jobs and cache housekeeping workflows stay out (ADR-0002). The
+  Binding test jobs for other languages, benchmark jobs and cache housekeeping workflows stay out (ADR-0002). Only the
+  Rust binding exists; the Go, Node, Python, Swift and C bindings and their build files are removed (ADR-0003), and
+  `package.json` only pins the CLI and runs lint. The
   oracle's verdict generator runs by hand (`workflow_dispatch`).
 - A fix starts from a failing case (corpus test or oracle case) and cites its evidence. Existing corpus tests keep
   passing unless the change alters them on purpose and says why.
