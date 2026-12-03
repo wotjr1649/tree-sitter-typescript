@@ -229,7 +229,14 @@ This section records the 2.0.0 behavior. The Unreleased changelog lists later fi
 - **An index on the line after an `import(...)` type (N1, #13).** `const x = v as import('x').Y` + line
   break + `[a + b];` (also `satisfies`, `[f()]`, `[a?.b]`): a `subscript_expression` at 1.0.0, an `ERROR` now; tsc
   reads two statements. 1.0.0 already reads every other type this way (`v as Foo` + line break + `[a + b];` is an
-  `ERROR`).
+  `ERROR`). The Unreleased fix lets the next line start a new statement when the `[` cannot continue the type as an index,
+  after an `import(...)` type and after every other type (`v as Foo⏎[a + b];` too). Before, in `typescript` and `tsx`:
+  `(as_expression (identifier) (lookup_type (member_expression …) (ERROR (identifier)) (type_identifier)))`; after:
+  `(expression_statement (as_expression (identifier) (member_expression …)))` followed by
+  `(expression_statement (array (binary_expression …)))`. No input that parsed without error changes its tree (checked
+  against 22,536 generated inputs and the 17,664 pinned example files). A `[` that is also a valid index type, such
+  as `v as import('x').Y⏎[K];` or `v as Foo⏎[K];`, keeps its `lookup_type`, as before; tsc reads two statements
+  there, a difference that stays, because changing it would change an error-free tree (a MAJOR change).
 - **A non-LF line break before a member named `in`/`instanceof`, `with /* c */ {`, `<B>(` or `as T⏎[` (N5, #15).**
   With a lone CR, U+2028, U+2029 or a line-breaking block comment as the line break:
   `class A { a⏎in = 1; }`, `class A { a⏎in() {} }`, `class A { a⏎in<T>() {} }`, `interface I { a: string⏎in(): void }`
@@ -315,7 +322,8 @@ for empty lists) are out of scope: `--noCheck` drops them.
   `[...import('x').Y]`, `import('x')<T>`, `f<import('x').B>()`. Accepted although tsc rejects (1.0.0 too): `let x:
   typeof import('x').y()[];`, `f<typeof g('a')>()`, `let x: A<typeof g('a')>;`. With N1 a `[` after a line break is read
   as a type index after an `import()` type too, as 1.0.0 already did after every other type: `v as import('x').Y⏎[a +
-  b]` goes from error-free-but-wrong to an error. ``sql<typeof import('m')>`x`;`` still reads as a comparison (1.0.0
+  b]` went from error-free-but-wrong to an error in 2.0.0. It parses as two statements with the Unreleased fix.
+  ``sql<typeof import('m')>`x`;`` still reads as a comparison (1.0.0
   too). With N1b an import type argument other than a string literal (`f<typeof import(m)>(1, 2)`, `import(42)`) stays a
   comparison chain where tsc reads a call (1.0.0 too), and `f<typeof import('m', { x: 1 })>(1, 2)` and `f<typeof
   import('m', {})>(1, 2)` are calls without an error where tsc reads a comparison or reports TS1005 (new with N1b).

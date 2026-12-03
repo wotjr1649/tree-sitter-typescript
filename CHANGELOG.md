@@ -23,6 +23,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Document that the consumers are Rust programs that depend on a git tag, and that go-treesitter is frozen at v1.0.0
   (ADR-0002). Add the README section "Using from Rust", including the shared C symbol with the upstream crate.
 
+### Fixed
+
+- Parse a line break followed by an array expression after `as` or `satisfies` as the next statement when the `[`
+  cannot continue the type as an index, in TypeScript and TSX: `const x = v as import('x').Y` + line break +
+  `[a + b];` (also `satisfies`, `[f()]`, `[a?.b]`, `v as Foo` + line break + `[a + b];`, in a return, an export and
+  a class field before a computed field). Before, the `[` was read as a type index, giving an `as_expression` whose `lookup_type`
+  held an `ERROR`; now the `as_expression` ends at the type and an `expression_statement` with an `array` follows,
+  which is how tsc 7.0.2 reads it. A `[` that is also a valid index
+  type (`v as Foo` + line break + `[K];`) keeps its `lookup_type`. Release class: MINOR (error-to-ok fix; see
+  `docs/migrating-from-1.0.md`).
+  - Evidence: corpus `test/corpus/p9-import-newline.txt`; 70 oracle cases `p9/` (68 accepted, 2 rejected with
+    TS1109), whose verdicts come from tsc 7.0.2 and all fail at the base. The trees of 22,536 generated inputs in both
+    grammars (12 contexts, 26 types, 18 index forms and 4 to 6 line-break forms) and of all 17,664 `.ts`/`.tsx`
+    example files are identical to the base wherever the base has no error, so no error-free tree changes.
+  - Cost: the external scanner gains five tokens. LR states grow from 9,695 to 11,686 for TypeScript and from 10,247
+    to 12,304 for TSX (+20.5% and +20.1%), large states from 1,384 to 1,775 and from 1,402 to 1,792, generated parser
+    source from 11,919,023 to 14,818,634 bytes and from 12,647,534 to 15,637,180 bytes. The node types are unchanged
+    apart from the anonymous `const` entry gaining an empty `fields`.
+
 ## [3.1.0] - 2026-11-23
 
 ### Changed
