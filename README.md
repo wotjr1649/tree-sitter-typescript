@@ -12,8 +12,8 @@ Because TSX and TypeScript are actually two different dialects, this repository 
 For Javascript files with [flow] type annotations you can use the `tsx` parser.
 
 It is not published to package registries; the `tree-sitter-typescript` packages on crates.io, npm and PyPI belong
-to the original repository. The Go, Node, Python and Swift binding files stay as generated templates; CI tests only the Rust binding
-([ADR-0002](docs/decisions/ADR-0002-rust-consumers-and-lean-ci.md)).
+to the original repository. Only the Rust binding (`bindings/rust`) is kept; the Go, Node, Python, Swift and C bindings and their build files
+were removed ([ADR-0003](docs/decisions/ADR-0003-rust-only-bindings.md)).
 
 [tree-sitter]: https://github.com/tree-sitter/tree-sitter
 [flow]: https://flow.org/en/

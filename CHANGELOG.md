@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Remove the Go, Node, Python, Swift and C bindings with their build files (`go.mod`, `CMakeLists.txt`, `Makefile`,
+  `Package.swift`, `binding.gyp`, `setup.py`, `pyproject.toml`, `MANIFEST.in`, `common/common.mak`, the per-grammar
+  `Makefile`s) and the manual `test/cst-compare` tool. `package.json` keeps only the CLI pin and lint. Only
+  `bindings/rust` remains (ADR-0003). Trees are unchanged.
+
 ### Changed
 
 - Run the oracle replay as a Rust integration test (`tests/oracle.rs`) under `cargo test` instead of Go, and check the

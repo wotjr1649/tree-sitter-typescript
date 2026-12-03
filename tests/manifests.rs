@@ -17,8 +17,8 @@ fn quoted(text: &str, prefix: &str) -> String {
     line.split('"').nth(1).unwrap_or_else(|| panic!("no quoted value in {line:?}")).to_string()
 }
 
-/// ci/tree-sitter-abi.txt pins the ABI. Generation and the CMake default read it; the committed parsers and the npm
-/// build scripts repeat it, so a CMake build or npm run build never regenerates them with another ABI.
+/// ci/tree-sitter-abi.txt pins the ABI. Generation reads it; the committed parsers and the npm build scripts repeat
+/// it, so npm run build never regenerates them with another ABI.
 #[test]
 fn abi_pin_matches_parsers_and_build_scripts() {
     let abi = read("ci/tree-sitter-abi.txt").trim().to_string();
@@ -46,9 +46,6 @@ fn manifest_versions_agree() {
         ("tree-sitter.json", s(&json("tree-sitter.json")["metadata"]["version"])),
         ("Cargo.toml", quoted(&read("Cargo.toml"), "version = ")),
         ("Cargo.lock", quoted(after, "version = ")),
-        ("pyproject.toml", quoted(&read("pyproject.toml"), "version = ")),
-        ("CMakeLists.txt", read("CMakeLists.txt").split("VERSION \"").nth(1).and_then(|r| r.split('"').next()).unwrap_or("").to_string()),
-        ("common/common.mak", read("common/common.mak").lines().find_map(|l| l.strip_prefix("VERSION := ")).unwrap_or("").to_string()),
         ("CHANGELOG.md", heading.trim_start_matches("## [").split(']').next().unwrap_or("").to_string()),
     ];
     let expected = &versions[0].1;

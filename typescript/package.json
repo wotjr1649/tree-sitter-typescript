@@ -1,5 +1,4 @@
 {
-  "main": "../bindings/node/typescript",
   "private": true,
   "scripts": {
     "build": "tree-sitter generate --abi 15 --js-runtime native",
