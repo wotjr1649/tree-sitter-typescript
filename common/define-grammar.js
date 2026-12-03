@@ -18,6 +18,11 @@ module.exports = function defineGrammar(dialect) {
       $._comparison_gt,
       $._leave_signature,
       $._lexical_declaration_binding,
+      $._type_index_break,
+      $._type_index_suffix,
+      $._as_type_end,
+      $._type_index_field_end,
+      $._type_index_blocked,
     ]),
 
     supertypes: ($, previous) => previous.concat([
@@ -63,6 +68,7 @@ module.exports = function defineGrammar(dialect) {
       [$.type_query, $._type_query_subscript_expression],
       [$.nested_type_identifier, $.generic_type, $.primary_type, $.lookup_type, $.index_type_query, $.type],
       [$.as_expression, $.satisfies_expression, $.primary_type],
+      ['type_index_break', $.index_type_query],
       [$._type_query_member_expression, $.member_expression],
       [$.member_expression, $._type_query_import_member_expression_in_type_annotation],
       [$.member_expression, $._type_query_other_member_expression_in_type_annotation],
@@ -91,6 +97,8 @@ module.exports = function defineGrammar(dialect) {
       // to the call and the type arguments were read as a binary `<` and `>`.
       [$.call_expression, $._type_query_call_expression],
       [$.primary_expression, $._type_query_import_arguments],
+      // Try ASI at a newline before an index, but keep a complete indexed type when both paths parse.
+      [$.primary_type, $._continued_lookup_type, $._continued_array_type],
       [$.primary_expression, $._ts_nonordinary_method_head],
       [$.primary_expression, $._ts_method_signature],
       [$._ordinary_method_name, $.public_field_definition],
@@ -172,6 +180,7 @@ module.exports = function defineGrammar(dialect) {
         '_semicolon',
       ].includes(rule.name))
       .concat([
+        $._indexable_primary_type,
         $._type_identifier,
         $._jsx_start_opening_element,
       ]),
@@ -210,6 +219,16 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       _public_field_end: $ => choice($._field_initializer, $._binding_end),
+
+      _field_initializer: $ => seq(
+        '=',
+        $._enter_plain_expression,
+        field('value', $.expression),
+        // Leave the initializer's context before parsing the next computed member.
+        optional(seq($._type_index_break, optional($._type_index_field_end))),
+        $._leave_concise_body,
+        optional($._binding_end),
+      ),
 
       // override original catch_clause, add optional type annotation
       catch_clause: $ => seq(
@@ -630,12 +649,14 @@ module.exports = function defineGrammar(dialect) {
         $.expression,
         'as',
         choice('const', $.type),
+        optional($._as_type_end),
       )),
 
       satisfies_expression: $ => prec.left('binary', seq(
         $.expression,
         'satisfies',
         $.type,
+        optional($._as_type_end),
       )),
 
       binary_expression: ($, previous) => choice(
@@ -943,6 +964,18 @@ module.exports = function defineGrammar(dialect) {
       )),
 
       primary_type: $ => choice(
+        $._indexable_primary_type,
+        $.conditional_type,
+        $.intersection_type,
+        $.union_type,
+        'const',
+        alias($._const_type_index_block, 'const'),
+      ),
+
+      _const_type_index_block: $ => seq('const', $._type_index_blocked),
+
+      // A suffix after A | B binds to B, just as it does without the break.
+      _indexable_primary_type: $ => choice(
         $.parenthesized_type,
         $.predefined_type,
         $._type_identifier,
@@ -950,6 +983,7 @@ module.exports = function defineGrammar(dialect) {
         $.generic_type,
         $.object_type,
         $.array_type,
+        alias($._continued_array_type, $.array_type),
         $.tuple_type,
         $.flow_maybe_type,
         $.type_query,
@@ -965,11 +999,8 @@ module.exports = function defineGrammar(dialect) {
         $.existential_type,
         $.literal_type,
         $.lookup_type,
-        $.conditional_type,
+        alias($._continued_lookup_type, $.lookup_type),
         $.template_literal_type,
-        $.intersection_type,
-        $.union_type,
-        'const',
       ),
 
       template_type: $ => seq('${', choice($.primary_type, $.infer_type), '}'),
@@ -986,10 +1017,7 @@ module.exports = function defineGrammar(dialect) {
       infer_type: $ => prec.right(seq(
         'infer',
         $._type_identifier,
-        optional(seq(
-          'extends',
-          $.type,
-        )),
+        optional(choice(seq('extends', $.type), $._type_index_blocked)),
       )),
 
       conditional_type: $ => prec.right(seq(
@@ -1109,12 +1137,13 @@ module.exports = function defineGrammar(dialect) {
         $.primary_type,
       ),
 
-      lookup_type: $ => seq(
-        $.primary_type,
-        '[',
-        $.type,
-        ']',
-      ),
+      _semicolon: ($, previous) => choice(previous, $._type_index_break),
+
+      lookup_type: $ => seq($.primary_type, '[', $.type, ']'),
+
+      _continued_lookup_type: $ => prec.dynamic(1, prec('type_index_break', seq(
+        $._indexable_primary_type, choice($._type_index_break, $._type_index_suffix), '[', $.type, ']',
+      ))),
 
       mapped_type_clause: $ => seq(
         field('name', $._type_identifier),
@@ -1327,6 +1356,10 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       array_type: $ => seq($.primary_type, '[', ']'),
+
+      _continued_array_type: $ => prec.dynamic(1, prec('type_index_break', seq(
+        $._indexable_primary_type, choice($._type_index_break, $._type_index_suffix), '[', ']',
+      ))),
       tuple_type: $ => seq(
         '[', commaSep($._tuple_type_member), optional(','), ']',
       ),

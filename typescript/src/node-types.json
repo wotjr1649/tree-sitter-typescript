@@ -1647,6 +1647,11 @@
     }
   },
   {
+    "type": "const",
+    "named": false,
+    "fields": {}
+  },
+  {
     "type": "constraint",
     "named": true,
     "fields": {},
@@ -5799,10 +5804,6 @@
     "type": "comment",
     "named": true,
     "extra": true
-  },
-  {
-    "type": "const",
-    "named": false
   },
   {
     "type": "continue",

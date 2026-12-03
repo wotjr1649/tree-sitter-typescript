@@ -45,6 +45,11 @@ enum TokenType {
     COMPARISON_GT,
     LEAVE_SIGNATURE,
     LEXICAL_DECLARATION_BINDING, // Never emitted. Valid after let or const.
+    TYPE_INDEX_BREAK,
+    TYPE_INDEX_SUFFIX, // Never emitted. Valid before a type index.
+    AS_TYPE_END, // Never emitted. Valid after the assertion type reduces.
+    TYPE_INDEX_FIELD_END, // Never emitted. Valid after a field initializer takes the break.
+    TYPE_INDEX_BLOCKED, // Never emitted. Preserve subscripts after const and infer assertions.
 };
 
 enum Context {
@@ -541,6 +546,15 @@ static bool scan_await_using(const Scanner *scanner, TSLexer *lexer, const bool 
     return next == ASI_END && !lexer->eof(lexer);
 }
 
+static bool scan_type_index_break(TSLexer *lexer, const bool *valid_symbols) {
+    if (lexer->lookahead != '[' || !valid_symbols[LOGICAL_OR] || !valid_symbols[TYPE_INDEX_BREAK] ||
+        valid_symbols[TYPE_INDEX_BLOCKED] || !(valid_symbols[TYPE_INDEX_SUFFIX] || valid_symbols[AS_TYPE_END])) {
+        return false;
+    }
+    lexer->result_symbol = TYPE_INDEX_BREAK;
+    return true;
+}
+
 static bool scan_automatic_semicolon(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols, bool *try_ternary,
                                      bool *at_comparison_gt, bool *at_next_token) {
     lexer->result_symbol = AUTOMATIC_SEMICOLON;
@@ -603,6 +617,8 @@ static bool scan_automatic_semicolon(Scanner *scanner, TSLexer *lexer, const boo
         return lexer->lookahead != ';' &&
                !(valid_symbols[LOGICAL_OR] && lexer->lookahead == 'i' && starts_in_operator(lexer, true));
     }
+
+    if (next == ASI_NEXT_TOKEN && scan_type_index_break(lexer, valid_symbols)) return true;
 
     // Leave room for the await operand or for extras to consume a comment before the next scan.
     if (defer_comments && !trivia.leading_non_cr_break &&
@@ -939,6 +955,10 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
         lexer->mark_end(lexer);
         ASITrivia trivia = {0};
         ASILookahead next = scan_asi_trivia(lexer, &trivia, false, RANGE_IGNORE);
+        if (next == ASI_NEXT_TOKEN && trivia.newline && lexer->lookahead == '[') {
+            if (valid_symbols[TYPE_INDEX_FIELD_END]) return leave_context(scanner, lexer, LEAVE_CONCISE_BODY);
+            if (scan_type_index_break(lexer, valid_symbols)) return true;
+        }
         if (next == ASI_END || (next == ASI_NEXT_TOKEN && at_concise_body_end(lexer)) ||
             (trivia.newline && (ends_before_next_token(lexer, valid_symbols, next, true) ||
                                 semicolon_before_lookahead(lexer, valid_symbols, next, false, false)))) {

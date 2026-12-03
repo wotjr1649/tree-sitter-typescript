@@ -1,0 +1,343 @@
+============================================
+Import type before an array expression on the next line
+:language(typescript)
+:language(tsx)
+============================================
+
+const x = v as import('x').Y
+[a + b];
+
+--------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (as_expression
+        (identifier)
+        (member_expression
+          object: (call_expression
+            function: (import)
+            arguments: (arguments
+              (string
+                (string_fragment))))
+          property: (property_identifier)))))
+  (expression_statement
+    (array
+      (binary_expression
+        left: (identifier)
+        right: (identifier)))))
+
+============================================
+Satisfies import type before an array expression
+:language(typescript)
+:language(tsx)
+============================================
+
+const x = v satisfies import('x').Y
+[f()];
+
+--------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (satisfies_expression
+        (identifier)
+        (member_expression
+          object: (call_expression
+            function: (import)
+            arguments: (arguments
+              (string
+                (string_fragment))))
+          property: (property_identifier)))))
+  (expression_statement
+    (array
+      (call_expression
+        function: (identifier)
+        arguments: (arguments)))))
+
+============================================
+Optional chain in the next statement
+:language(typescript)
+:language(tsx)
+============================================
+
+v as import('x').Y
+[a?.b];
+
+--------------------------------------------
+
+(program
+  (expression_statement
+    (as_expression
+      (identifier)
+      (member_expression
+        object: (call_expression
+          function: (import)
+          arguments: (arguments
+            (string
+              (string_fragment))))
+        property: (property_identifier))))
+  (expression_statement
+    (array
+      (member_expression
+        object: (identifier)
+        optional_chain: (optional_chain)
+        property: (property_identifier)))))
+
+============================================
+Plain type before an array expression on the next line
+:language(typescript)
+:language(tsx)
+============================================
+
+v as Foo
+[a + b];
+
+--------------------------------------------
+
+(program
+  (expression_statement
+    (as_expression
+      (identifier)
+      (type_identifier)))
+  (expression_statement
+    (array
+      (binary_expression
+        left: (identifier)
+        right: (identifier)))))
+
+============================================
+Return and export before a newline array expression
+:language(typescript)
+:language(tsx)
+============================================
+
+function f() { return v as import('x').Y
+[f()]; }
+export const x = v as import('x').Y
+[a + b];
+
+--------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters)
+    body: (statement_block
+      (return_statement
+        (as_expression
+          (identifier)
+          (member_expression
+            object: (call_expression
+              function: (import)
+              arguments: (arguments
+                (string
+                  (string_fragment))))
+            property: (property_identifier))))
+      (expression_statement
+        (array
+          (call_expression
+            function: (identifier)
+            arguments: (arguments))))))
+  (export_statement
+    declaration: (lexical_declaration
+      (variable_declarator
+        name: (identifier)
+        value: (as_expression
+          (identifier)
+          (member_expression
+            object: (call_expression
+              function: (import)
+              arguments: (arguments
+                (string
+                  (string_fragment))))
+            property: (property_identifier))))))
+  (expression_statement
+    (array
+      (binary_expression
+        left: (identifier)
+        right: (identifier)))))
+
+============================================
+Assertion in a field initializer before a computed field
+:language(typescript)
+:language(tsx)
+============================================
+
+class C { x = v as import('x').Y
+[f()] = 1; }
+
+--------------------------------------------
+
+(program
+  (class_declaration
+    name: (type_identifier)
+    body: (class_body
+      (public_field_definition
+        name: (property_identifier)
+        value: (as_expression
+          (identifier)
+          (member_expression
+            object: (call_expression
+              function: (import)
+              arguments: (arguments
+                (string
+                  (string_fragment))))
+            property: (property_identifier))))
+      (public_field_definition
+        name: (computed_property_name
+          (call_expression
+            function: (identifier)
+            arguments: (arguments)))
+        value: (number)))))
+
+============================================
+Indexed access types and expression operators at an assertion
+:language(typescript)
+:language(tsx)
+============================================
+
+v as import('x').Y[K];
+v as import('x').Y
+[K];
+v as Foo
+[];
+(x as X ? y : z);
+(x satisfies X
+<= y);
+(x as X
+<< y);
+x
+[y];
+
+--------------------------------------------
+
+(program
+  (expression_statement
+    (as_expression
+      (identifier)
+      (lookup_type
+        (member_expression
+          object: (call_expression
+            function: (import)
+            arguments: (arguments
+              (string
+                (string_fragment))))
+          property: (property_identifier))
+        (type_identifier))))
+  (expression_statement
+    (as_expression
+      (identifier)
+      (lookup_type
+        (member_expression
+          object: (call_expression
+            function: (import)
+            arguments: (arguments
+              (string
+                (string_fragment))))
+          property: (property_identifier))
+        (type_identifier))))
+  (expression_statement
+    (as_expression
+      (identifier)
+      (array_type
+        (type_identifier))))
+  (expression_statement
+    (parenthesized_expression
+      (ternary_expression
+        condition: (as_expression
+          (identifier)
+          (type_identifier))
+        consequence: (identifier)
+        alternative: (identifier))))
+  (expression_statement
+    (parenthesized_expression
+      (binary_expression
+        left: (satisfies_expression
+          (identifier)
+          (type_identifier))
+        right: (identifier))))
+  (expression_statement
+    (parenthesized_expression
+      (binary_expression
+        left: (as_expression
+          (identifier)
+          (type_identifier))
+        right: (identifier))))
+  (expression_statement
+    (subscript_expression
+      object: (identifier)
+      index: (identifier))))
+
+============================================
+Incomplete array expression after an import type
+:language(typescript)
+:language(tsx)
+:error
+============================================
+
+v as import('x').Y
+[a + ];
+
+--------------------------------------------
+
+============================================
+Const and infer assertions and compound types before a newline index
+:language(typescript)
+:language(tsx)
+============================================
+
+v as const
+[f()];
+v satisfies const
+[K];
+v as infer T
+[f()];
+v as A | B
+[K];
+v satisfies A & B
+[K];
+
+--------------------------------------------
+
+(program
+  (expression_statement
+    (subscript_expression
+      object: (as_expression
+        (identifier))
+      index: (call_expression
+        function: (identifier)
+        arguments: (arguments))))
+  (expression_statement
+    (satisfies_expression
+      (identifier)
+      (lookup_type
+        (type_identifier))))
+  (expression_statement
+    (subscript_expression
+      object: (as_expression
+        (identifier)
+        (infer_type
+          (type_identifier)))
+      index: (call_expression
+        function: (identifier)
+        arguments: (arguments))))
+  (expression_statement
+    (as_expression
+      (identifier)
+      (union_type
+        (type_identifier)
+        (lookup_type
+          (type_identifier)
+          (type_identifier)))))
+  (expression_statement
+    (satisfies_expression
+      (identifier)
+      (intersection_type
+        (type_identifier)
+        (lookup_type
+          (type_identifier)
+          (type_identifier))))))
