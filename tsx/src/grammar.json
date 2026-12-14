@@ -12002,13 +12002,8 @@
                 "name": "identifier"
               },
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "predefined_type"
-                },
-                "named": true,
-                "value": "identifier"
+                "type": "SYMBOL",
+                "name": "_tuple_label_keyword"
               },
               {
                 "type": "SYMBOL",
@@ -12041,13 +12036,8 @@
                 "name": "identifier"
               },
               {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "predefined_type"
-                },
-                "named": true,
-                "value": "identifier"
+                "type": "SYMBOL",
+                "name": "_tuple_label_keyword"
               }
             ]
           }
@@ -13194,6 +13184,22 @@
           "value": "symbol"
         },
         {
+          "type": "STRING",
+          "value": "void"
+        },
+        {
+          "type": "STRING",
+          "value": "unknown"
+        },
+        {
+          "type": "STRING",
+          "value": "never"
+        },
+        {
+          "type": "STRING",
+          "value": "object"
+        },
+        {
           "type": "ALIAS",
           "content": {
             "type": "SEQ",
@@ -13210,26 +13216,92 @@
           },
           "named": false,
           "value": "unique symbol"
+        }
+      ]
+    },
+    "_tuple_label_keyword": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "any"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
-          "type": "STRING",
-          "value": "void"
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "number"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
-          "type": "STRING",
-          "value": "unknown"
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "boolean"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
-          "type": "STRING",
-          "value": "string"
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "string"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
-          "type": "STRING",
-          "value": "never"
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "symbol"
+          },
+          "named": true,
+          "value": "identifier"
         },
         {
-          "type": "STRING",
-          "value": "object"
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "void"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "unknown"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "never"
+          },
+          "named": true,
+          "value": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "object"
+          },
+          "named": true,
+          "value": "identifier"
         }
       ]
     },
@@ -14753,6 +14825,10 @@
     [
       "optional_tuple_parameter",
       "primary_type"
+    ],
+    [
+      "_tuple_label_keyword",
+      "predefined_type"
     ],
     [
       "rest_pattern",

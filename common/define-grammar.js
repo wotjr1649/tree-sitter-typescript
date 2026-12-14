@@ -8,6 +8,12 @@ const callSignature = ($, parameters) => seq(
   )),
 );
 
+// The single-token predefined types. `unique symbol` has two tokens and is not one of them: it cannot label a tuple
+// element (`[string: number]` is valid, `[unique symbol: string]` is not).
+const PREDEFINED_TYPE_KEYWORDS = [
+  'any', 'number', 'boolean', 'string', 'symbol', 'void', 'unknown', 'never', 'object',
+];
+
 module.exports = function defineGrammar(dialect) {
   return grammar(JavaScript, {
     name: dialect,
@@ -125,6 +131,8 @@ module.exports = function defineGrammar(dialect) {
       [$.pattern, $.primary_type],
 
       [$.optional_tuple_parameter, $.primary_type],
+      // A keyword is a predefined type or, before `:` or `?:`, a tuple element label (`[string: number]`).
+      [$._tuple_label_keyword, $.predefined_type],
       [$.rest_pattern, $.primary_type, $.primary_expression],
 
       [$.object, $.object_type],
@@ -910,12 +918,12 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       tuple_parameter: $ => seq(
-        field('name', choice($.identifier, alias($.predefined_type, $.identifier), $.rest_pattern)),
+        field('name', choice($.identifier, $._tuple_label_keyword, $.rest_pattern)),
         field('type', $.type_annotation),
       ),
 
       optional_tuple_parameter: $ => seq(
-        field('name', choice($.identifier, alias($.predefined_type, $.identifier))),
+        field('name', choice($.identifier, $._tuple_label_keyword)),
         '?',
         field('type', $.type_annotation),
       ),
@@ -1143,17 +1151,12 @@ module.exports = function defineGrammar(dialect) {
       parenthesized_type: $ => seq('(', $.type, ')'),
 
       predefined_type: _ => choice(
-        'any',
-        'number',
-        'boolean',
-        'string',
-        'symbol',
+        ...PREDEFINED_TYPE_KEYWORDS,
         alias(seq('unique', 'symbol'), 'unique symbol'),
-        'void',
-        'unknown',
-        'string',
-        'never',
-        'object',
+      ),
+
+      _tuple_label_keyword: $ => choice(
+        ...PREDEFINED_TYPE_KEYWORDS.map(keyword => alias(keyword, $.identifier)),
       ),
 
       type_arguments: $ => seq(
