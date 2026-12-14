@@ -1131,9 +1131,58 @@ declare module "foo" {
       (string
         (string_fragment))
       (statement_block
-        (expression_statement
-          (global_namespace
-            (statement_block)))))))
+        (global_namespace
+          (statement_block))))))
+
+=======================================
+Global as an identifier
+=======================================
+
+global;
+global.foo = 1;
+f(global);
+const g = global?.process;
+
+---
+
+(program
+  (expression_statement
+    (identifier))
+  (expression_statement
+    (assignment_expression
+      (member_expression
+        (identifier)
+        (property_identifier))
+      (number)))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (identifier))))
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (member_expression
+        (identifier)
+        (optional_chain)
+        (property_identifier)))))
+
+=======================================
+Global namespace as a statement
+=======================================
+
+global {
+  interface A {}
+}
+
+---
+
+(program
+  (global_namespace
+    (statement_block
+      (interface_declaration
+        (type_identifier)
+        (interface_body)))))
 
 =======================================
 Abstract classes

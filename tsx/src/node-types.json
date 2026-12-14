@@ -90,10 +90,6 @@
         "named": true
       },
       {
-        "type": "global_namespace",
-        "named": true
-      },
-      {
         "type": "instantiation_expression",
         "named": true
       },
@@ -411,6 +407,10 @@
       },
       {
         "type": "for_statement",
+        "named": true
+      },
+      {
+        "type": "global_namespace",
         "named": true
       },
       {
