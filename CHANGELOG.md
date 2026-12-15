@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-15
+
 ### Removed
 
 - Remove the Go, Node, Python, Swift and C bindings with their build files (`go.mod`, `CMakeLists.txt`, `Makefile`,
@@ -637,5 +639,6 @@ renamed. Schema additions: a `type_arguments` child of `member_expression`, the 
     `ucrtbase.dll` and 0 in `msvcrt.dll`.)
   - `test/examples/known-failures.txt`: no entry cleared.
 
+[3.2.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v2.0.0...v3.0.0
