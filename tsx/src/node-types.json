@@ -410,6 +410,10 @@
         "named": true
       },
       {
+        "type": "global_namespace",
+        "named": true
+      },
+      {
         "type": "if_statement",
         "named": true
       },
@@ -2799,6 +2803,22 @@
         "types": [
           {
             "type": "type_arguments",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "global_namespace",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "statement_block",
             "named": true
           }
         ]

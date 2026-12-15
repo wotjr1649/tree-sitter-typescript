@@ -19,7 +19,7 @@
   "encoding": "utf-8",
   "offsets": "UTF-8 byte offsets",
   "cases_file": "cases.jsonl",
-  "cases_sha256": "fbbb7c7d47141f1aab1ebded6170869b516faf0bf4a0676ad7b5c2a5a6f695b4",
+  "cases_sha256": "af5bf3a7e44641293dc62025e817f98925f886a0e4589c44897c563e7ca17ae4",
   "runner": "run.mjs",
   "runner_sha256": "4a0e50961400759806b5b18e61a8e78488d788e08bab79898a01b96b6d1ba684"
  },
@@ -10440,6 +10440,58 @@
     1005
    ],
    "at": 23
+  },
+  {
+   "id": "global/identifier.ts",
+   "sha256": "8986e00015fd6443b680b2421f39b313a7be514aabb50ed5d9a0ca983ba51c4b",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "global/in-module.ts",
+   "sha256": "ea26a95dc938bfef8e8699a31c23b1cd0f322b6844b952ce362e8d5194fb09c3",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "global/neg-expression.ts",
+   "sha256": "02a75dc3ddb72d745dd238354f4559a8467406e14a34158cff69acf9a58706b3",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 11
+  },
+  {
+   "id": "global/identifier.tsx",
+   "sha256": "8986e00015fd6443b680b2421f39b313a7be514aabb50ed5d9a0ca983ba51c4b",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "global/in-module.tsx",
+   "sha256": "ea26a95dc938bfef8e8699a31c23b1cd0f322b6844b952ce362e8d5194fb09c3",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "global/neg-expression.tsx",
+   "sha256": "02a75dc3ddb72d745dd238354f4559a8467406e14a34158cff69acf9a58706b3",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 11
   }
  ]
 }

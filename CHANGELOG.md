@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Tuple element labels may be predefined type keywords such as `string` or `number` (`[string: number]`; upstream PR
   374, adapted); `unique symbol` stays out of labels.
+- `global { }` parses as a `global_namespace` statement inside a module, and `global` stays usable as an identifier
+  (upstream PR 302, adapted).
 
 ## [3.1.0] - 2026-11-23
 

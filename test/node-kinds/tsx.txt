@@ -433,6 +433,7 @@ field	generator_function_declaration	type_parameters	type_parameters
 field	generic_type	name	nested_type_identifier
 field	generic_type	name	type_identifier
 field	generic_type	type_arguments	type_arguments
+field	global_namespace	body	statement_block
 field	if_statement	alternative	else_clause
 field	if_statement	condition	parenthesized_expression
 field	if_statement	consequence	statement
@@ -832,6 +833,7 @@ kind	function_type
 kind	generator_function
 kind	generator_function_declaration
 kind	generic_type
+kind	global_namespace
 kind	hash_bang_line
 kind	html_character_reference
 kind	html_comment
@@ -1103,6 +1105,7 @@ required	generator_function_declaration	name
 required	generator_function_declaration	parameters
 required	generic_type	name
 required	generic_type	type_arguments
+required	global_namespace	body
 required	if_statement	condition
 required	if_statement	consequence
 required	implements_clause	children
@@ -1296,6 +1299,7 @@ subtype	statement	export_statement
 subtype	statement	expression_statement
 subtype	statement	for_in_statement
 subtype	statement	for_statement
+subtype	statement	global_namespace
 subtype	statement	if_statement
 subtype	statement	import_statement
 subtype	statement	labeled_statement

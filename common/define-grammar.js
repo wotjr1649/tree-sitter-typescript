@@ -384,6 +384,11 @@ module.exports = function defineGrammar(dialect) {
         previous,
       ),
 
+      global_namespace: $ => seq(
+        'global',
+        field('body', $.statement_block),
+      ),
+
       _import_identifier: $ => choice($.identifier, alias('type', $.identifier)),
 
       import_specifier: $ => seq(
@@ -613,6 +618,10 @@ module.exports = function defineGrammar(dialect) {
         seq(optional($._generator_method_continues), '*', field('name', $._property_name), optional('?'), $._enter_yield),
         seq('async', optional($._restricted_keyword), optional($._generator_method_continues), '*', field('name', $._property_name), optional('?'), $._enter_both),
       ),
+
+      // `global { ... }` is a statement, not an expression: it only names the global scope inside an ambient module
+      // (tsc parses it at the start of any statement, the checker rejects it elsewhere).
+      statement: ($, previous) => choice(previous, $.global_namespace),
 
       declaration: ($, previous) => choice(
         previous,
@@ -1352,6 +1361,7 @@ module.exports = function defineGrammar(dialect) {
       _reserved_identifier: (_, previous) => choice(
         'declare',
         'namespace',
+        'global',
         'type',
         'public',
         'private',
