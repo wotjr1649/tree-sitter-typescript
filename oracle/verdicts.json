@@ -19,7 +19,7 @@
   "encoding": "utf-8",
   "offsets": "UTF-8 byte offsets",
   "cases_file": "cases.jsonl",
-  "cases_sha256": "060328bc8b291b6eaf1317aa2e64b6536a5fadba1ad1a0a7393477800c01f434",
+  "cases_sha256": "fbbb7c7d47141f1aab1ebded6170869b516faf0bf4a0676ad7b5c2a5a6f695b4",
   "runner": "run.mjs",
   "runner_sha256": "4a0e50961400759806b5b18e61a8e78488d788e08bab79898a01b96b6d1ba684"
  },
@@ -10404,6 +10404,42 @@
    "verdict": "accept",
    "codes": [],
    "at": null
+  },
+  {
+   "id": "tuple-label/predefined-names.ts",
+   "sha256": "674f200e5a79182d541323ca9f91ad7422cde7c33a2ce1d3e67cb4f969eddf06",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "tuple-label/predefined-names.tsx",
+   "sha256": "674f200e5a79182d541323ca9f91ad7422cde7c33a2ce1d3e67cb4f969eddf06",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "tuple-label/unique-symbol.ts",
+   "sha256": "f578761fb6b7b7bf4678dee10b22f1f06b1e17f52968c7196fb4c7b9bc357737",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 23
+  },
+  {
+   "id": "tuple-label/unique-symbol.tsx",
+   "sha256": "f578761fb6b7b7bf4678dee10b22f1f06b1e17f52968c7196fb4c7b9bc357737",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 23
   }
  ]
 }

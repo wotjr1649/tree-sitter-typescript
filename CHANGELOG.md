@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Document that the consumers are Rust programs that depend on a git tag, and that go-treesitter is frozen at v1.0.0
   (ADR-0002). Add the README section "Using from Rust", including the shared C symbol with the upstream crate.
 
+### Fixed
+
+- Tuple element labels may be predefined type keywords such as `string` or `number` (`[string: number]`; upstream PR
+  374, adapted); `unique symbol` stays out of labels.
+
 ## [3.1.0] - 2026-11-23
 
 ### Changed
