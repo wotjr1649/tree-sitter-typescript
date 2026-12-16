@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Adopt tree-sitter-javascript v4.6.0 (tag object `bdbdcf3`, commit `29c3da3`) as the vendored JavaScript input. Its
+  only grammar change is a hidden `_function_body` rule, aliased to `statement_block`, without the trailing
+  optional `_automatic_semicolon`, at seven function-body sites. `method_definition` in `common/define-grammar.js`
+  uses the same alias. The states after a body's `}` then share one external lexing row, so an incremental reparse can
+  reuse the zero-width `_leave_context` instead of lexing it again. The queries and `LICENSE` are unchanged.
+- The trees are identical: both `node-types.json` files are byte-identical to `main`, and every fresh CST of the test
+  corpus, the oracle sources and the pinned example repositories matches. `grammar_name()` of these bodies is now
+  `_function_body` (`kind()` stays `statement_block`). LR states fall from 9,699 to 9,697 for TypeScript and from
+  10,251 to 10,249 for TSX; the main lexer keeps 227 and 281 cases and no optimize-off pragma appears.
+- In the earlier measurement, incremental lexes fall by 2.7 to 8.7 % on TSX and 2.8 to 8.2 % on TypeScript. Fresh
+  parse counters are unchanged, and no time or memory change is measurable. This is a partial fix for #43 (the TSX
+  incremental reparse is still slower than upstream). Refs #43.
+
 ## [3.2.0] - 2026-12-15
 
 ### Removed
