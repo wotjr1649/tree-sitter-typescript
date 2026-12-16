@@ -598,7 +598,7 @@ module.exports = function defineGrammar(dialect) {
 
       method_definition: $ => prec.left(seq(
         $._ts_method_signature,
-        field('body', $.statement_block),
+        field('body', alias($._function_body, $.statement_block)),
         $._leave_context,
       )),
 
