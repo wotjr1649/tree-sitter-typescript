@@ -2,7 +2,8 @@
 
 - Status: accepted (owner decision, 2026-11-18)
 - Date: 2026-11-18
-- Amended: 2026-11-19 (versioning from v2.0.0, see the Amendment section)
+- Amended: 2026-11-19 (versioning from v2.0.0), 2026-12-16 (release classes follow `AGENTS.md`); see the
+  Amendment sections
 
 ## Context
 
@@ -105,3 +106,27 @@ fixes land") and refines Decision 4. Everything else in this record stands.
 10. **Oracle.** The oracle of Decision 7 is set up in `oracle/`: `typescript` 7.0.2 `tsc` with `--noEmit --noCheck`
     gives each case's verdict, and CI replays the committed cases against both grammars; the committed cases have no
     mismatch with tsc. Checker-only errors are out of scope.
+
+## Amendment 2026-12-16: release classes follow AGENTS.md
+
+Status: accepted (owner decision, 2026-12-16). It replaces the class list of rule 3 of the 2026-11-19 amendment. That
+list predates the owner's common grammar rules, which reached `AGENTS.md` on 2026-11-21 (`f8b4000`); releases have
+followed `AGENTS.md` since. Everything else in this record stands.
+
+1. **`AGENTS.md` sets the release classes.** Its MAJOR, MINOR and PATCH rules under "Releases" decide the version;
+   this record no longer repeats them. They differ from rule 3 above in three places:
+   - Tree-identical performance work is MINOR, not PATCH. It regenerates `parser.c` from a changed grammar, so symbol
+     ids and `grammar_name()` can change while every tree stays the same: v3.3.0 renumbered 220 of 450 TypeScript and
+     235 of 469 TSX symbols, and function bodies report the grammar name `_function_body`. SemVer 2.0.0 keeps PATCH
+     for bug fixes ("an internal change that fixes incorrect behavior"), and MINOR "MAY be incremented if substantial
+     new functionality or improvements are introduced within the private code".
+   - A change to the tree of input that is an error before and after (`ERROR` and `MISSING` included) is MINOR, not
+     PATCH.
+   - Accepted invalid input becoming an error is MINOR, not MAJOR. Valid input is input for which `tsc`, as pinned in
+     `oracle/package.json`, reports no syntax error; a changed tree of valid input that parsed without an error stays
+     MAJOR.
+
+   PATCH is left for build, tooling and documentation changes and a CLI-pin move with identical trees.
+2. **Released versions stand.** v3.0.0 is MAJOR, and v3.1.0 and v3.2.0 are MINOR under both lists (each has
+   error-to-ok fixes). v3.3.0 (#51, tree-identical performance work only) is the first release the lists class
+   differently: MINOR under `AGENTS.md`, v3.2.1 under rule 3. Published tags are not moved.
