@@ -87,18 +87,11 @@ module.exports = function defineGrammar(dialect) {
       [$.new_expression, $.primary_expression],
       [$.meta_property, $.primary_expression],
       [$.construct_signature, $._property_name],
-      // `{ name(` at statement start reads `name` as an expression, so the block is not kept open as an object method.
-      // The vendored JavaScript grammar gets the same pair in wotjr1649/tree-sitter-javascript#98; drop these two
-      // lines and the two conflict names below once a release with it is vendored.
-      [$.primary_expression, $._ordinary_method_name],
-      [$.primary_expression, $._property_name],
     ]),
 
     conflicts: ($, previous) => previous.filter((rules) => ![
       'primary_expression method_definition',
       'primary_expression _nonordinary_method_head',
-      'primary_expression _property_name',
-      'primary_expression _ordinary_method_name',
     ].includes(rules.map((rule) => rule.name).join(' '))).concat([
       // `f<typeof import('m')>()`: with the call_expression ordered above it in `precedences`, the type query lost
       // to the call and the type arguments were read as a binary `<` and `>`.

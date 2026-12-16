@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Record in ADR-0001 that the release classes in `AGENTS.md` replace the class list of its 2026-11-19 amendment:
   tree-identical performance work, error-tree changes and accepted invalid input becoming an error are MINOR. Released
   versions are unchanged.
+- Adopt tree-sitter-javascript v4.7.0 (tag object `ff1fb23`, commit `2c57732`) as the vendored JavaScript input. Its
+  only grammar change is the pair of precedences `[primary_expression, _ordinary_method_name]` and
+  `[primary_expression, _property_name]` that this repository added in `common/define-grammar.js` for #43, so those
+  two lines and the two conflict filters are removed here. Both `parser.c` and `node-types.json` are byte-identical;
+  `grammar.json` lists the two precedences earlier.
 
 ### Fixed
 

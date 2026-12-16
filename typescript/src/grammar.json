@@ -15078,6 +15078,26 @@
     ],
     [
       {
+        "type": "SYMBOL",
+        "name": "primary_expression"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_ordinary_method_name"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "primary_expression"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_property_name"
+      }
+    ],
+    [
+      {
         "type": "STRING",
         "value": "new"
       },
@@ -15506,26 +15526,6 @@
       {
         "type": "SYMBOL",
         "name": "construct_signature"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "_property_name"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "_ordinary_method_name"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
       },
       {
         "type": "SYMBOL",
