@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Move the tree-sitter CLI pin from 0.27.2 to 0.27.3. Regenerating changes only `typescript/src/tree_sitter/array.h` and
+  `tsx/src/tree_sitter/array.h` (4 lines each: unused helper macros); `parser.c`, `grammar.json` and `node-types.json` are
+  byte-identical. Release class PATCH, decided by the owner on 2026-12-16: the generated grammar is unchanged. The error
+  trees of the 15 yield probe sequences `76/probes/yield/statement/{object,class,field}/{lf,cr,crlf,ls,ps}/bare/delegate`
+  (a line terminator between `yield` and `*`, an input that is a syntax error) differ under the 0.27.3 runtime: a
+  `MISSING` identifier becomes an `ERROR` at `*`. The difference comes from the runtime's error recovery, not from the
+  grammar, so consumers whose `tree-sitter` runtime is 0.27.3 see it with any release of this grammar.
 - Record in ADR-0001 that the release classes in `AGENTS.md` replace the class list of its 2026-11-19 amendment:
   tree-identical performance work, error-tree changes and accepted invalid input becoming an error are MINOR. Released
   versions are unchanged.
