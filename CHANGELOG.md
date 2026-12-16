@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A `<` on the line after a type starts a new member or statement, as in `tsc`, which reads no type arguments after a
+  line break. A call signature after a type member without `;` (`interface A { a: T⏎<B>(b: B): V; }`, also in a type
+  literal, after a method's return type and after an index signature), `type A = B⏎<C>(d);`,
+  `declare function f(): T⏎<U>(x);` and `import x from 'm'⏎<T>(y);` (TypeScript) gave `ERROR`; `tsc` 7.0.2 accepts
+  them all. The scanner inserted a semicolon before `<` only at the end of a declaration, so the `<` was read as the
+  type arguments of the type before it, and `_leave_signature` kept a return type open before `<`. `common/scanner.h`
+  now inserts it in every state that is not an expression, a class member name or a continuing keyword, and leaves a
+  signature before `<` after a line break as it already did before `[`. A new external `_type_member_name_end`
+  (appended to the externals, never produced) is valid after a type member's name, so `interface I { a⏎<T>(): void }`
+  stays a method signature with type parameters. `examples/redux/src/types/store.ts` now parses, and its `candidate:`
+  entry leaves `test/examples/known-failures.txt`. Oracle cases `newline-type-args/*`, corpus test "Type arguments do
+  not start after a line break".
+- A line break and `in` or `instanceof` after a block-bodied arrow function end the arrow's expression: a block-bodied
+  arrow is not a binary operand. `class A { f = () => {}⏎in = 1; }`, `… ⏎in() {} }`, `… ⏎instanceof = 1; }` (also
+  after an async arrow) gave `ERROR` (`tsc` accepts them); `x = () => {}⏎in y;`, which `tsc` rejects (TS1109), was a
+  `binary_expression` and is now an error. `ends_before_next_token` in `common/scanner.h` ends the statement or
+  member before `i` when `_arrow_function_end` is valid, as it already did before `` ` `` and `[`. Concise bodies
+  (`() => 1⏎in x`) are unchanged. Oracle cases `field-arrow-in/*`, corpus test "Block arrow class field before a
+  member named in". The vendored JavaScript grammar's own scanner has the same gap for plain JavaScript (Babel 8.1.2 and
+  oxc 0.159.0 accept `class A { f = () => {}⏎ in = 1 }`; tree-sitter-javascript v4.7.0 gives `ERROR`); this repository
+  does not use that scanner.
+- Both fixes: the full CSTs of 17,754 TypeScript and 1,459 TSX inputs (test corpus, oracle cases, `examples/` and the
+  pinned example repositories) were compared with `main`. The only input that existed before and changes is
+  `examples/redux/src/types/store.ts` (`ERROR` to a clean tree); the other changes are the new oracle cases and corpus
+  tests, which give `ERROR` on `main` except `newline-type-args/member-name-type-parameters` (identical). LR states rise
+  from 9,697 to 9,718 for TypeScript and from 10,249 to 10,276 for TSX, symbols from 444 to 445 and 463 to 464, external
+  tokens from 41 to 42; `node-types.json` is unchanged and no optimize-off pragma appears. Incremental reparses after
+  272 single edits near the changed decisions match fresh parses. Release class MINOR (error-to-ok fixes, accepted
+  invalid input becoming an error).
+
 ## [3.4.0] - 2026-12-17
 
 ### Changed

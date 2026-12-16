@@ -13707,6 +13707,18 @@
               ]
             },
             {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_type_member_name_end"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
               "type": "FIELD",
               "name": "type",
               "content": {
@@ -15697,6 +15709,10 @@
     {
       "type": "SYMBOL",
       "name": "_lexical_declaration_binding"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_type_member_name_end"
     }
   ],
   "inline": [

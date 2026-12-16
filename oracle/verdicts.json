@@ -19,7 +19,7 @@
   "encoding": "utf-8",
   "offsets": "UTF-8 byte offsets",
   "cases_file": "cases.jsonl",
-  "cases_sha256": "9752f1a5b08ed66d94b95ae14f125c33bef4c9084a9624b3153427d4ded415d0",
+  "cases_sha256": "737fd339411ee12714d794e5b7f5040a2d12002c2f0880dedafb1246dd82d7db",
   "runner": "run.mjs",
   "runner_sha256": "4a0e50961400759806b5b18e61a8e78488d788e08bab79898a01b96b6d1ba684"
  },
@@ -10536,6 +10536,138 @@
     1005
    ],
    "at": 12
+  },
+  {
+   "id": "newline-type-args/interface-call-signature.ts",
+   "sha256": "1ab4ae0b636f812e1d989be29e87bbac524461398381ae0c55e887441f7a8f0f",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "newline-type-args/interface-call-signature.tsx",
+   "sha256": "1ab4ae0b636f812e1d989be29e87bbac524461398381ae0c55e887441f7a8f0f",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "newline-type-args/type-literal-method-return.ts",
+   "sha256": "bfe522da9c7a8e0340e93f5c55ac9c8407175c677ecfa7812970b3ddfe80b1aa",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "newline-type-args/type-literal-method-return.tsx",
+   "sha256": "bfe522da9c7a8e0340e93f5c55ac9c8407175c677ecfa7812970b3ddfe80b1aa",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "newline-type-args/index-signature.ts",
+   "sha256": "34f7478b292d39b835dba9e0f5ee866cd676e5eea893606bfb18c66ee429cc68",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "newline-type-args/index-signature.tsx",
+   "sha256": "34f7478b292d39b835dba9e0f5ee866cd676e5eea893606bfb18c66ee429cc68",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "newline-type-args/member-name-type-parameters.ts",
+   "sha256": "8a4c96fc8d7f1e20b2616bac3a20d57d1942695987981c2fb2a65ebc349fd7b0",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "newline-type-args/member-name-type-parameters.tsx",
+   "sha256": "8a4c96fc8d7f1e20b2616bac3a20d57d1942695987981c2fb2a65ebc349fd7b0",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "field-arrow-in/field-named-in.ts",
+   "sha256": "46d09976b205b090a5c084239194dcf31602d672efad921a6f6599df5b49a230",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "field-arrow-in/field-named-in.tsx",
+   "sha256": "46d09976b205b090a5c084239194dcf31602d672efad921a6f6599df5b49a230",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "field-arrow-in/method-named-in.ts",
+   "sha256": "ad461a458db9523de2ec08820a2ff217c3096a6c09b7901adb3632ce990f3ff4",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "field-arrow-in/method-named-in.tsx",
+   "sha256": "ad461a458db9523de2ec08820a2ff217c3096a6c09b7901adb3632ce990f3ff4",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "field-arrow-in/field-named-instanceof.ts",
+   "sha256": "3ed7e9c8fb5a9f5ee2906a38b78ca42fdedb96a3fe52325e0a2c0e46d4d633c6",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "field-arrow-in/field-named-instanceof.tsx",
+   "sha256": "3ed7e9c8fb5a9f5ee2906a38b78ca42fdedb96a3fe52325e0a2c0e46d4d633c6",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "field-arrow-in/statement-in-operand.ts",
+   "sha256": "794c65a649030034561409a52ad06a0d4c71081013e0c004c25025fd2cb7a78f",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1109
+   ],
+   "at": 13
+  },
+  {
+   "id": "field-arrow-in/statement-in-operand.tsx",
+   "sha256": "794c65a649030034561409a52ad06a0d4c71081013e0c004c25025fd2cb7a78f",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1109
+   ],
+   "at": 13
   }
  ]
 }

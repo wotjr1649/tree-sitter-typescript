@@ -45,6 +45,7 @@ enum TokenType {
     COMPARISON_GT,
     LEAVE_SIGNATURE,
     LEXICAL_DECLARATION_BINDING, // Never emitted. Valid after let or const.
+    TYPE_MEMBER_NAME_END, // Never emitted. Valid after a type member's name.
 };
 
 enum Context {
@@ -430,8 +431,10 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
                    !valid_symbols[GENERATOR_METHOD_CONTINUES];
         case '[':
             return !expression && !valid_symbols[KEYWORD_CONTINUES] && (!binding_end || !defer_binding);
+        // tsc reads no type arguments after a line break, but a member name can still take type parameters.
         case '<':
-            return declaration_end && !defer_binding && !expression;
+            return !expression && !valid_symbols[BINDING_END] && !valid_symbols[KEYWORD_CONTINUES] &&
+                   !valid_symbols[TYPE_MEMBER_NAME_END] && (!declaration_end || !defer_binding);
 
         case '(':
             // A field name can still be the name of a method. A type tail can end here.
@@ -482,7 +485,9 @@ static bool ends_before_next_token(TSLexer *lexer, const bool *valid_symbols, AS
     if (next == ASI_SLASH) return valid_symbols[ARROW_FUNCTION_END];
     if (next != ASI_NEXT_TOKEN) return false;
     int32_t c = lexer->lookahead;
-    return (valid_symbols[ARROW_FUNCTION_END] && (c == '`' || c == '[' || (leaving_expression && c == '*'))) ||
+    // A block-bodied arrow is no binary operand, so `in` or `instanceof` on the next line starts a new member.
+    return (valid_symbols[ARROW_FUNCTION_END] &&
+            (c == '`' || c == '[' || c == 'i' || (leaving_expression && c == '*'))) ||
            (valid_symbols[POSTFIX_UPDATE_END] && c == '`');
 }
 
@@ -906,12 +911,13 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
         ASITrivia trivia = {0};
         if (scan_asi_trivia(lexer, &trivia, false, RANGE_IGNORE) == ASI_SLASH) return false;
         switch (lexer->lookahead) {
+            // Neither an index nor type arguments continue a return type after a line break.
             case '[':
+            case '<':
                 if (trivia.newline) return leave_context(scanner, lexer, LEAVE_SIGNATURE);
                 break;
             case '{':
             case ':':
-            case '<':
             case '>':
             case '.':
             case '?':

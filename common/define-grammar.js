@@ -24,6 +24,9 @@ module.exports = function defineGrammar(dialect) {
       $._comparison_gt,
       $._leave_signature,
       $._lexical_declaration_binding,
+      // Never produced: the scanner only reads whether it is valid. After a type member's name, '<' on a new line
+      // starts the method's type parameters (`a⏎<T>(): void`); after a type it starts a new member.
+      $._type_member_name_end,
     ]),
 
     supertypes: ($, previous) => previous.concat([
@@ -1206,6 +1209,7 @@ module.exports = function defineGrammar(dialect) {
           optional('readonly'),
           field('name', $._property_name),
           optional('?'),
+          optional($._type_member_name_end),
           field('type', optional($.type_annotation)),
         ),
         // An explicit suffix keeps ASI out of the construct signature's path.
