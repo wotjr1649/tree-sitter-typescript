@@ -20,6 +20,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tree-identical performance work, error-tree changes and accepted invalid input becoming an error are MINOR. Released
   versions are unchanged.
 
+### Fixed
+
+- Reject object-method syntax in a block position (#43). A `{` at the start of a statement or an arrow body followed
+  by `name(` was kept open both as a block and as an object literal, so `{ m() {} }`, `{ get [x]() {} }` and
+  `() => { m() {}, n() {} }` parsed as objects with method definitions; `tsc` rejects them (oracle cases
+  `block-method/*`). `common/define-grammar.js` adds the precedences `[primary_expression, _ordinary_method_name]`
+  and `[primary_expression, _property_name]` and drops the two vendored conflicts of the same pairs. The full CSTs of
+  17,742 TypeScript and 1,447 TSX inputs (corpus, oracle cases, `examples/parser.ts` and the pinned example
+  repositories) are identical, error trees included. The second GLR version kept the block's tokens out of incremental
+  reuse; without it an incremental reparse of TSX lexes far fewer tokens. LR state and symbol counts are unchanged.
+  Release class MINOR (accepted invalid input becoming an error).
+
 ## [3.3.0] - 2026-12-16
 
 ### Changed

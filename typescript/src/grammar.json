@@ -14627,10 +14627,6 @@
   "conflicts": [
     [
       "primary_expression",
-      "_property_name"
-    ],
-    [
-      "primary_expression",
       "await_expression"
     ],
     [
@@ -14646,10 +14642,6 @@
       "primary_expression",
       "arrow_function",
       "_property_name"
-    ],
-    [
-      "primary_expression",
-      "_ordinary_method_name"
     ],
     [
       "primary_expression",
@@ -15514,6 +15506,26 @@
       {
         "type": "SYMBOL",
         "name": "construct_signature"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_property_name"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "primary_expression"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_ordinary_method_name"
+      }
+    ],
+    [
+      {
+        "type": "SYMBOL",
+        "name": "primary_expression"
       },
       {
         "type": "SYMBOL",

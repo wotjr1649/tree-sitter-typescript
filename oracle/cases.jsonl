@@ -1273,3 +1273,7 @@
 {"id":"global/identifier.tsx","sha256":"8986e00015fd6443b680b2421f39b313a7be514aabb50ed5d9a0ca983ba51c4b","source":"global.foo = 1; f(global); global;","grammar":"tsx","expect":["0-6:identifier","18-24:identifier","27-33:identifier"]}
 {"id":"global/in-module.tsx","sha256":"ea26a95dc938bfef8e8699a31c23b1cd0f322b6844b952ce362e8d5194fb09c3","source":"declare module \"m\" { global { interface A { x: number } } }","grammar":"tsx","expect":["21-57:global_namespace"]}
 {"id":"global/neg-expression.tsx","sha256":"02a75dc3ddb72d745dd238354f4559a8467406e14a34158cff69acf9a58706b3","source":"x = global { };","grammar":"tsx","expect":["4-10:ERROR"],"errorAt":11}
+{"id":"block-method/arrow-body.ts","sha256":"6bceac3c165987131a32935fe897b4b6ec31aaa9e08d92186b1792e34198cf79","source":"() => { m() {}, n() {} }","grammar":"typescript","errorAt":12}
+{"id":"block-method/arrow-body.tsx","sha256":"6bceac3c165987131a32935fe897b4b6ec31aaa9e08d92186b1792e34198cf79","source":"() => { m() {}, n() {} }","grammar":"tsx","errorAt":12}
+{"id":"block-method/statement-block.ts","sha256":"9d69eb8586a916d6648b09c7799ec6ca9d2dc6fdae6ffb5d90ab478090790699","source":"{ m() {} }","grammar":"typescript","errorAt":6}
+{"id":"block-method/computed-getter.tsx","sha256":"28970b36277407c471880ca22ae20d8870a1fea6322529cb42b73c3c9583395e","source":"{ get [x]() {} }","grammar":"tsx","errorAt":12}

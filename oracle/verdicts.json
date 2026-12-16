@@ -19,7 +19,7 @@
   "encoding": "utf-8",
   "offsets": "UTF-8 byte offsets",
   "cases_file": "cases.jsonl",
-  "cases_sha256": "af5bf3a7e44641293dc62025e817f98925f886a0e4589c44897c563e7ca17ae4",
+  "cases_sha256": "9752f1a5b08ed66d94b95ae14f125c33bef4c9084a9624b3153427d4ded415d0",
   "runner": "run.mjs",
   "runner_sha256": "4a0e50961400759806b5b18e61a8e78488d788e08bab79898a01b96b6d1ba684"
  },
@@ -10492,6 +10492,50 @@
     1005
    ],
    "at": 11
+  },
+  {
+   "id": "block-method/arrow-body.ts",
+   "sha256": "6bceac3c165987131a32935fe897b4b6ec31aaa9e08d92186b1792e34198cf79",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1128,
+    1005
+   ],
+   "at": 12
+  },
+  {
+   "id": "block-method/arrow-body.tsx",
+   "sha256": "6bceac3c165987131a32935fe897b4b6ec31aaa9e08d92186b1792e34198cf79",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1128,
+    1005
+   ],
+   "at": 12
+  },
+  {
+   "id": "block-method/statement-block.ts",
+   "sha256": "9d69eb8586a916d6648b09c7799ec6ca9d2dc6fdae6ffb5d90ab478090790699",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 6
+  },
+  {
+   "id": "block-method/computed-getter.tsx",
+   "sha256": "28970b36277407c471880ca22ae20d8870a1fea6322529cb42b73c3c9583395e",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 12
   }
  ]
 }
