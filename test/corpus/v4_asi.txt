@@ -115,6 +115,53 @@ class C {
         (statement_block)))))
 
 ==============================================
+Block arrow class field before a member named in
+:language(typescript)
+:language(tsx)
+==============================================
+
+class C {
+  f = () => {}
+  in = 1
+  g = async () => {}
+  in() {}
+  h = () => {}
+  instanceof = 2
+}
+
+---
+
+(program
+  (class_declaration
+    name: (type_identifier)
+    body: (class_body
+      (public_field_definition
+        name: (property_identifier)
+        value: (arrow_function
+          parameters: (formal_parameters)
+          body: (statement_block)))
+      (public_field_definition
+        name: (property_identifier)
+        value: (number))
+      (public_field_definition
+        name: (property_identifier)
+        value: (arrow_function
+          parameters: (formal_parameters)
+          body: (statement_block)))
+      (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters)
+        body: (statement_block))
+      (public_field_definition
+        name: (property_identifier)
+        value: (arrow_function
+          parameters: (formal_parameters)
+          body: (statement_block)))
+      (public_field_definition
+        name: (property_identifier)
+        value: (number)))))
+
+==============================================
 HTML-like open marker is a comparison with prefix operators
 :language(typescript)
 :language(tsx)
