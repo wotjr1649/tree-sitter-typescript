@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Record in ADR-0001 that the release classes in `AGENTS.md` replace the class list of its 2026-11-19 amendment:
+  tree-identical performance work, error-tree changes and accepted invalid input becoming an error are MINOR. Released
+  versions are unchanged.
+
 ## [3.3.0] - 2026-12-16
 
 ### Changed
