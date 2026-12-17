@@ -47,6 +47,7 @@ enum TokenType {
     LEXICAL_DECLARATION_BINDING, // Never emitted. Valid after let or const.
     TYPE_MEMBER_NAME_END, // Never emitted. Valid after a type member's name.
     ASSERTION_TYPE_END, // Never emitted. Valid after the type of an as or satisfies expression.
+    TYPE_ARGUMENTS_START, // Zero-width. Type arguments of a type reference start on the same line.
 };
 
 enum Context {
@@ -922,6 +923,10 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
             case '[':
             case '<':
                 if (trivia.newline) return leave_context(scanner, lexer, LEAVE_SIGNATURE);
+                if (lexer->lookahead == '<' && valid_symbols[TYPE_ARGUMENTS_START]) {
+                    lexer->result_symbol = TYPE_ARGUMENTS_START;
+                    return true;
+                }
                 break;
             case '{':
             case ':':
@@ -961,6 +966,10 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
         if (lexer->lookahead == '?' && valid_symbols[TERNARY_QMARK]) return scan_ternary_qmark(lexer);
         if (lexer->lookahead == '>' && valid_symbols[COMPARISON_GT]) return scan_comparison_gt(lexer);
         if (trivia.newline) return false;
+        if (lexer->lookahead == '<' && valid_symbols[TYPE_ARGUMENTS_START]) {
+            lexer->result_symbol = TYPE_ARGUMENTS_START;
+            return true;
+        }
     } else if (valid_symbols[AUTOMATIC_SEMICOLON] || valid_symbols[FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON]) {
         bool try_ternary = false, at_comparison_gt = false, at_next_token = false;
         if (scan_automatic_semicolon(scanner, lexer, valid_symbols, &try_ternary, &at_comparison_gt, &at_next_token)) {
@@ -969,11 +978,22 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
             }
             return true;
         }
+        if (at_next_token && lexer->lookahead == '<' && valid_symbols[TYPE_ARGUMENTS_START]) {
+            lexer->result_symbol = TYPE_ARGUMENTS_START;
+            return true;
+        }
         if (at_comparison_gt && valid_symbols[COMPARISON_GT]) return scan_comparison_gt(lexer);
         if (try_ternary && valid_symbols[TERNARY_QMARK]) return scan_ternary_qmark(lexer);
         if (!at_next_token) return false;
     } else {
         lexer->mark_end(lexer);
+        if (valid_symbols[TYPE_ARGUMENTS_START]) {
+            while (lexer->lookahead == ' ' || lexer->lookahead == '\t') skip(lexer);
+            if (lexer->lookahead == '<') {
+                lexer->result_symbol = TYPE_ARGUMENTS_START;
+                return true;
+            }
+        }
     }
 
     if (valid_symbols[AWAIT_USING] && !valid_symbols[AUTOMATIC_SEMICOLON]) {

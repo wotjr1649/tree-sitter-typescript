@@ -59,6 +59,7 @@ child	expression_statement	sequence_expression
 child	flow_maybe_type	primary_type
 child	formal_parameters	optional_parameter
 child	formal_parameters	required_parameter
+child	implements_clause	generic_type
 child	implements_clause	type
 child	import_alias	identifier
 child	import_alias	nested_identifier

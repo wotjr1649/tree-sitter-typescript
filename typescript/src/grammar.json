@@ -10949,8 +10949,22 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "type"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "type"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_heritage_generic_type"
+                  },
+                  "named": true,
+                  "value": "generic_type"
+                }
+              ]
             },
             {
               "type": "REPEAT",
@@ -10962,8 +10976,22 @@
                     "value": ","
                   },
                   {
-                    "type": "SYMBOL",
-                    "name": "type"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "type"
+                      },
+                      {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_heritage_generic_type"
+                        },
+                        "named": true,
+                        "value": "generic_type"
+                      }
+                    ]
                   }
                 ]
               }
@@ -11338,6 +11366,15 @@
                   {
                     "type": "SYMBOL",
                     "name": "generic_type"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_heritage_generic_type"
+                    },
+                    "named": true,
+                    "value": "generic_type"
                   }
                 ]
               }
@@ -11368,6 +11405,15 @@
                         {
                           "type": "SYMBOL",
                           "name": "generic_type"
+                        },
+                        {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "_heritage_generic_type"
+                          },
+                          "named": true,
+                          "value": "generic_type"
                         }
                       ]
                     }
@@ -12591,6 +12637,44 @@
             }
           },
           {
+            "type": "SYMBOL",
+            "name": "_type_arguments_start"
+          },
+          {
+            "type": "FIELD",
+            "name": "type_arguments",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type_arguments"
+            }
+          }
+        ]
+      }
+    },
+    "_heritage_generic_type": {
+      "type": "PREC",
+      "value": "call",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_type_identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "nested_type_identifier"
+                }
+              ]
+            }
+          },
+          {
             "type": "FIELD",
             "name": "type_arguments",
             "content": {
@@ -13002,6 +13086,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_type_arguments_start"
         },
         {
           "type": "FIELD",
@@ -14813,10 +14901,6 @@
     ],
     [
       "primary_expression",
-      "generic_type"
-    ],
-    [
-      "primary_expression",
       "predefined_type"
     ],
     [
@@ -15741,6 +15825,10 @@
     {
       "type": "SYMBOL",
       "name": "_assertion_type_end"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_type_arguments_start"
     }
   ],
   "inline": [
