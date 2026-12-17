@@ -7,6 +7,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- BREAKING: a type member's name before a line-broken `(` names a method signature, as in `tsc` (its declaration
+  emit prints `interface I { a⏎(): void }` as `a(): void;`). `interface I { a⏎(): void }` gave a
+  `property_signature` (`a`) and a `call_signature` (`(): void`); it now gives one `method_signature`. The same
+  holds in object types, for string, number and computed names, after `readonly` and for the names `get` and `set`;
+  `new⏎(): T` gives a `construct_signature`. `a;`, `a,` and `a: T` before the `(` still end the member. The
+  `(` case of `semicolon_before_next_token` in `common/scanner.h` no longer inserts a semicolon where
+  `_type_member_name_end` is valid, as the `<` case already did. Oracle cases `member-name-call/*`, corpus test "A
+  type member name before a line-broken parameter list names a method".
+- BREAKING: a block-bodied arrow function ends before a line-broken `(`, `+`, `-` or `<`, because `tsc` does not
+  read it as the function of a call or a binary operand. `x = () => {}⏎(a);` gave a `call_expression` with the arrow
+  as `function`, and `x = () => {}⏎+ 1;` and `… ⏎- 1;` a `binary_expression` with the arrow as `left`; each is now
+  the arrow's statement followed by an `expression_statement` (`parenthesized_expression`, `unary_expression`, or
+  after `<` a `type_assertion`, generic `arrow_function` or, in TSX, a JSX element). This applies wherever the arrow
+  ends an assignment, declarator, `return`, `export default`, conditional branch or another arrow's body. A
+  line-broken `<`, `.`, `?.` or `?` after such an arrow, which `tsc` rejects, gave a binary, member or conditional
+  expression and is now an error. `ends_before_next_token` adds `(`, `+`, `-`, `<`, `.` and `?` to the tokens that
+  end an arrow when `_arrow_function_end` is valid. Expression-bodied arrows, function and class expressions, the same
+  line and arrows inside arguments are unchanged. Oracle cases `block-arrow-newline/*`, corpus test "A block-bodied
+  arrow ends before a line-broken call, sign or angle bracket".
+- BREAKING: `async` followed by a line break in a class body is a field, so `in` or `instanceof` on the next line
+  starts the next member, as in `tsc`. `class C { async⏎in() {} }` gave one async `method_definition` named `in`;
+  it now gives a `public_field_definition` (`async`) and a `method_definition` (`in`). The same holds for
+  `instanceof`, after `static`, and for a `method_signature` in a declare class. `async⏎in = 1`,
+  `async⏎instanceof = 1` and `async⏎in` as fields gave `ERROR` and now parse. The scanner's async-field check ends
+  the member before `i` as it did before `*` and `[`. Oracle cases `async-newline-member/*`, corpus test "A line
+  break after async in a class body ends the member before in or instanceof".
+- BREAKING: a line-broken `[`, `(` or template after the type of an `as` or `satisfies` expression starts a new
+  statement, as in `tsc`, which continues no type with `[` after a line break and reads no assertion as the operand
+  of a subscript, call or tag. `v as Y⏎[a];` gave one `as_expression` with a `lookup_type` (`v as Y[]⏎[a];` a
+  nested `lookup_type`, `v as const⏎[a];` a `subscript_expression`); `v as Y⏎(a);` gave a `call_expression` with
+  the `as_expression` as `function`. Each is now the assertion's statement followed by an `expression_statement`
+  (`array`, `parenthesized_expression`). `v as Y⏎[a + b];`, a template on the next line and a class field
+  `x = v as Y⏎[a] = 1` gave `ERROR` and now parse. A new external `_assertion_type_end` (appended to the externals,
+  never produced) ends `as_expression` and `satisfies_expression`, and `ends_before_next_token` ends the statement
+  before `[`, `(` and `` ` `` where it is valid. A same-line `v as Y[a]` and a line-broken `<` (a comparison in
+  `tsc`) are unchanged. This closes the known gap recorded in `AGENTS.md`. Oracle cases `assertion-type-newline/*`,
+  corpus test "A line-broken bracket or parenthesis after an as or satisfies type starts a statement".
+- All changes: the full CSTs of 17,821 TypeScript and 1,526 TSX inputs (test corpus, oracle cases, `examples/` and the
+  pinned example repositories) were compared with 3.5.0. No input that existed before changes; the 63 changed inputs
+  per grammar are the new oracle cases and corpus tests. LR states rise from 9,718 to 9,766 for TypeScript and from
+  10,276 to 10,324 for TSX, symbols from 445 to 446 and 464 to 465, external tokens from 42 to 43; `node-types.json`
+  is unchanged and no optimize-off pragma appears. Incremental reparses after single edits near each changed decision
+  match fresh parses. See the [migration guide](docs/migrating-from-3.5.md) for the CST changes.
+
+### Fixed
+
+- A `*` on the line after a method signature starts a generator method, as in `tsc`: `class C { m(): T⏎*g() {} }`
+  (also in a declare class, without a return type and before a computed name) gave `ERROR`. The `*` case of
+  `semicolon_before_next_token` now also inserts a semicolon where the signature's automatic semicolon is valid. A
+  multiplication after a signature (`m(): T⏎* 2`) stays an error. Oracle cases `signature-star/*`, corpus test "A
+  generator method starts after a line-broken method signature".
+
 ## [3.5.0] - 2026-12-17
 
 ### Fixed
