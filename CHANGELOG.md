@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Type arguments of a type reference start on the same line, as in `tsc`, which reads them only with no line break
+  before `<`. `type F = (x: Array⏎<string>) => void;` and the same in a parameter, tuple, type argument, constraint,
+  return, conditional, `typeof`, `keyof` or parenthesized `import` type were accepted, with the `<…>` as type
+  arguments; `tsc` rejects them (TS1005 at the `<`) and they are now errors. Where an automatic semicolon can end the
+  type the trees are unchanged (`let x: Array⏎<T>(y);` is a declaration and a `type_assertion`), and
+  `implements` and interface `extends` clauses keep reading type arguments after a line break, as `tsc` does
+  (`class A implements B⏎<T> {}`). `v as Y⏎<T>a;` and `v satisfies Y⏎<T>a;` gave `ERROR` and now parse as
+  comparisons, as in `tsc` (`((v as Y) < T) > a`). `generic_type` and the `typeof` instantiation expression take a
+  zero-width external token `_type_arguments_start` (appended after `_assertion_type_end`) that `common/scanner.h`
+  returns only when `<` follows on the same line; the heritage clauses use a separate rule aliased to
+  `generic_type`. `node-types.json` adds `generic_type` to the children of `implements_clause` (an addition; it
+  was already reachable through `type`). Remaining limit: a comment between the line break and the `<`
+  (`Array⏎/* c */<T>`) still continues the type. Oracle cases `type-arguments-line-break/*`, corpus tests in
+  `type_arguments_line_break.txt`. The full CSTs of 19,084 inputs (17,625 parsed as TypeScript, 1,459 as TSX: the
+  pinned example repositories, `examples/` and the oracle cases of v4.0.0) are identical to v4.0.0; only the new
+  cases change. LR states 9,828 (TypeScript, v4.0.0: 9,766) and 10,386 (TSX, v4.0.0: 10,324); 44 external tokens.
+
 ## [4.0.0] - 2026-12-17
 
 ### Changed
