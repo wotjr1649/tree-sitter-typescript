@@ -1,0 +1,148 @@
+==================
+A block-bodied arrow is no left operand of a binary operator
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+x = () => {} + 1;
+
+---
+
+(program)
+
+==================
+A block-bodied arrow is no operand of in inside arguments
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+f(() => {} in x);
+
+---
+
+(program)
+
+==================
+A block-bodied arrow with a return type is no callee
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+x = (a: T): void => {}();
+
+---
+
+(program)
+
+==================
+A block-bodied generic arrow is no member object
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+x = <T,>(a: T) => {}.b;
+
+---
+
+(program)
+
+==================
+A block-bodied async arrow is no left operand
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+x = async () => {} || 1;
+
+---
+
+(program)
+
+==================
+A block-bodied arrow ends before a token that can follow an assignment expression
+:language(typescript)
+:language(tsx)
+==================
+
+(() => {})();
+x = (a: T): void => {}, y;
+f(() => {}, 1);
+x = a ? () => {} : b;
+x = () => ({}) + 1;
+{ x = () => {} }
+const f = () => { async/* a */
+foo; };
+
+---
+
+(program
+  (expression_statement
+    (call_expression
+      function: (parenthesized_expression
+        (arrow_function
+          parameters: (formal_parameters)
+          body: (statement_block)))
+      arguments: (arguments)))
+  (expression_statement
+    (sequence_expression
+      (assignment_expression
+        left: (identifier)
+        right: (arrow_function
+          parameters: (formal_parameters
+            (required_parameter
+              pattern: (identifier)
+              type: (type_annotation
+                (type_identifier))))
+          return_type: (type_annotation
+            (predefined_type))
+          body: (statement_block)))
+      (identifier)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        (arrow_function
+          parameters: (formal_parameters)
+          body: (statement_block))
+        (number))))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (ternary_expression
+        condition: (identifier)
+        consequence: (arrow_function
+          parameters: (formal_parameters)
+          body: (statement_block))
+        alternative: (identifier))))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (arrow_function
+        parameters: (formal_parameters)
+        body: (binary_expression
+          left: (parenthesized_expression
+            (object))
+          right: (number)))))
+  (statement_block
+    (expression_statement
+      (assignment_expression
+        left: (identifier)
+        right: (arrow_function
+          parameters: (formal_parameters)
+          body: (statement_block)))))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (arrow_function
+        parameters: (formal_parameters)
+        body: (statement_block
+          (expression_statement
+            (identifier)
+            (comment))
+          (expression_statement
+            (identifier)))))))

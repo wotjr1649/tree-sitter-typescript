@@ -51,8 +51,7 @@ const f = () => { async/* a */
       value: (arrow_function
         parameters: (formal_parameters)
         body: (statement_block
-          (expression_statement (identifier))
-          (comment)
+          (expression_statement (identifier) (comment))
           (comment)
           (expression_statement (identifier))
           (expression_statement
