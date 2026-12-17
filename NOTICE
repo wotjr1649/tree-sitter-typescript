@@ -6,14 +6,14 @@ licensed under the MIT License; see LICENSE.
 
 The following files under third_party/tree-sitter-javascript/ are copied unchanged
 from wotjr1649/tree-sitter-javascript
-(https://github.com/wotjr1649/tree-sitter-javascript) at v4.7.0, tag object ff1fb23
-(ff1fb234312599260e02a1a013830a895e217f0d), commit 2c57732
-(2c5773205a61216b5b4092bc9b9067fa5c17f6c0). They are licensed under the MIT
+(https://github.com/wotjr1649/tree-sitter-javascript) at v6.0.0, tag object 5cc0a09
+(5cc0a09e6e1d55924ed16c4d0cf7f29f516ab6b4), commit e1604aa
+(e1604aa77c4ddbb1b329eed22bafa0179d99a94a). They are licensed under the MIT
 License; see third_party/tree-sitter-javascript/LICENSE for their copyright
 notices. SHA-256:
 
 8ef024c7b005dca2d72127f359ed3ef59755d2513308cb2a2b0df99007f4d47b  LICENSE
-9e20f60ebd2a68e9a4293819b69e3d2d3c5038b0ed9e6873bcc30a276157153d  grammar.js
+7d5bd0eeb0390143da64e288b51e16e72af0ce1e92e1d48a42cfe6b874fbfb2e  grammar.js
 0cad1712acaf40804bc5dc7c8476858752c1f549cdf7d8c63c747317be0f8fa6  queries/highlights-jsx.scm
 bbe7a58cacfb1c954cb0eab44779fd80421ed59b762b975723447207635de50d  queries/highlights-params.scm
 d3630ae6dc9b2b27b230b5f8bb92b05cd491fb12bff353dae62a0a6d780461ee  queries/highlights.scm
