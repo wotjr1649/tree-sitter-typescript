@@ -46,6 +46,7 @@ enum TokenType {
     LEAVE_SIGNATURE,
     LEXICAL_DECLARATION_BINDING, // Never emitted. Valid after let or const.
     TYPE_MEMBER_NAME_END, // Never emitted. Valid after a type member's name.
+    ASSERTION_TYPE_END, // Never emitted. Valid after the type of an as or satisfies expression.
 };
 
 enum Context {
@@ -427,8 +428,8 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
                    !valid_symbols[LEXICAL_DECLARATION_BINDING];
         // A binding ends before a generator or computed member unless its prefix can still continue.
         case '*':
-            return binding_end && !defer_binding && !expression &&
-                   !valid_symbols[GENERATOR_METHOD_CONTINUES];
+            return (binding_end || valid_symbols[FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON]) && !defer_binding &&
+                   !expression && !valid_symbols[GENERATOR_METHOD_CONTINUES];
         case '[':
             return !expression && !valid_symbols[KEYWORD_CONTINUES] && (!binding_end || !defer_binding);
         // tsc reads no type arguments after a line break, but a member name can still take type parameters.
@@ -438,7 +439,8 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
 
         case '(':
             // A field name can still be the name of a method. A type tail can end here.
-            return !expression && !valid_symbols[BINDING_END] && (!declaration_end || !defer_binding);
+            return !expression && !valid_symbols[BINDING_END] && !valid_symbols[TYPE_MEMBER_NAME_END] &&
+                   (!declaration_end || !defer_binding);
         case '`':
             return declaration_end && !defer_binding;
         case ',':
@@ -485,9 +487,12 @@ static bool ends_before_next_token(TSLexer *lexer, const bool *valid_symbols, AS
     if (next == ASI_SLASH) return valid_symbols[ARROW_FUNCTION_END];
     if (next != ASI_NEXT_TOKEN) return false;
     int32_t c = lexer->lookahead;
-    // A block-bodied arrow is no binary operand, so `in` or `instanceof` on the next line starts a new member.
-    return (valid_symbols[ARROW_FUNCTION_END] &&
-            (c == '`' || c == '[' || c == 'i' || (leaving_expression && c == '*'))) ||
+    // A block-bodied arrow is no operand of a call or a binary operator, so one of these on the next line starts a
+    // new statement or member.
+    return (valid_symbols[ARROW_FUNCTION_END] && (c == '`' || c == '[' || c == 'i' || c == '(' || c == '+' || c == '-' ||
+                                                  c == '<' || c == '.' || c == '?' || (leaving_expression && c == '*'))) ||
+           // tsc ends an as or satisfies type at a line break, and the assertion is no call, subscript or tag operand.
+           (valid_symbols[ASSERTION_TYPE_END] && (c == '[' || c == '(' || c == '`')) ||
            (valid_symbols[POSTFIX_UPDATE_END] && c == '`');
 }
 
@@ -617,7 +622,9 @@ static bool scan_automatic_semicolon(Scanner *scanner, TSLexer *lexer, const boo
     bool saved_declaration = scanner->pending_token == DECLARATION_PENDING;
     bool declaration_end = (valid_symbols[DECLARATION_END] || saved_declaration) && !valid_symbols[LOGICAL_OR];
     bool defer_binding = trivia.non_cr_break_after_comment && (trivia.leading_non_cr_break || trivia.can_defer_binding);
-    if (async_field && next == ASI_NEXT_TOKEN && (lexer->lookahead == '*' || lexer->lookahead == '[')) {
+    // tsc reads no async modifier before a line break, so the next line starts a member, even one named in.
+    if (async_field && next == ASI_NEXT_TOKEN &&
+        (lexer->lookahead == '*' || lexer->lookahead == '[' || lexer->lookahead == 'i')) {
         return true;
     }
     // Mark before any comments are shifted so they keep their original parent after reduction.

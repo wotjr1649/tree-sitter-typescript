@@ -51,7 +51,8 @@ replaced. Keep exactly one of them in the dependency graph. In CI, `cargo tree -
 cargo tree -i tree-sitter-typescript
 ```
 
-If you are upgrading from v2, see the [v3 migration guide](docs/migrating-from-2.0.md).
+If you are upgrading from v2, see the [v3 migration guide](docs/migrating-from-2.0.md); from v3, see the
+[v4 migration guide](docs/migrating-from-3.5.md).
 
 ## Known limitations
 

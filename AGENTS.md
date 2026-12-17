@@ -36,11 +36,12 @@ nothing from this repository.
   only shrink. A new failure fails CI; a listed file that starts parsing is removed in the same change; a pull
   request that adds a path to the list fails CI unless it also changes `repos.txt`
   (`test/examples/check-known-failures-shrink.sh`). Entries marked
-  `candidate:` are grammar gaps not fixed yet and possible later changes. Known gap without an entry: a statement
-  starting with `[` (an array expression or other `[`-led statement) on the line after the type of any `as` or
-  `satisfies` expression (`v as Y⏎[a + b];`, not only after `import('x').Y`): the grammar reads the `[` as a
-  `lookup_type` or `array_type`, so `v as Y⏎[a];` parses without error into one statement where `tsc` reads two,
-  and fixing it changes that CST (MAJOR). Entries marked `not complete TypeScript` are fixture inputs. Moving a pin
+  `candidate:` are grammar gaps not fixed yet and possible later changes. Known gaps without an entry, both
+  accepted input that `tsc` rejects: type arguments after a line break in a type position where no automatic
+  semicolon can end the type (`type F = (x: Array⏎<string>) => void;`, also in parameters, tuples, type arguments,
+  constraints and after `as`, where `v as Y⏎<T>a;` is a comparison in `tsc`), and a block-bodied arrow as the
+  operand of a binary, call, member or conditional expression on the same line or inside brackets
+  (`f(() => {} in x)`, `x = () => {} + 1;`), which needs a change in the vendored JavaScript grammar. Entries marked `not complete TypeScript` are fixture inputs. Moving a pin
   updates the list in the same change.
 - Releases are `vMAJOR.MINOR.PATCH` tags with a GitHub Release; the latest is
   `gh release view -R wotjr1649/tree-sitter-typescript`. Record every release in `CHANGELOG.md` (Keep a Changelog).

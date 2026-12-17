@@ -41,3 +41,39 @@ instanceof {p:1}; };
                 (pair
                   key: (property_identifier)
                   value: (number))))))))))
+
+==========================================================
+A line break after async in a class body ends the member before in or instanceof
+:language(typescript)
+:language(tsx)
+==========================================================
+
+class C {
+  async
+  in = 1
+  async
+  instanceof() {}
+  async in() {}
+}
+
+---
+
+(program
+  (class_declaration
+    name: (type_identifier)
+    body: (class_body
+      (public_field_definition
+        name: (property_identifier))
+      (public_field_definition
+        name: (property_identifier)
+        value: (number))
+      (public_field_definition
+        name: (property_identifier))
+      (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters)
+        body: (statement_block))
+      (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters)
+        body: (statement_block)))))

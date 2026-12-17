@@ -177,3 +177,107 @@ type L = { m(): T
               (type_identifier))))
         return_type: (type_annotation
           (type_identifier))))))
+
+==========================================================
+A generator method starts after a line-broken method signature
+:language(typescript)
+:language(tsx)
+==========================================================
+
+declare class C {
+  m(): T
+  *g(): void
+}
+class D {
+  m(): void
+  *[Symbol.iterator]() {}
+}
+
+---
+
+(program
+  (ambient_declaration
+    (class_declaration
+      name: (type_identifier)
+      body: (class_body
+        (method_signature
+          name: (property_identifier)
+          parameters: (formal_parameters)
+          return_type: (type_annotation
+            (type_identifier)))
+        (method_signature
+          name: (property_identifier)
+          parameters: (formal_parameters)
+          return_type: (type_annotation
+            (predefined_type))))))
+  (class_declaration
+    name: (type_identifier)
+    body: (class_body
+      (method_signature
+        name: (property_identifier)
+        parameters: (formal_parameters)
+        return_type: (type_annotation
+          (predefined_type)))
+      (method_definition
+        name: (computed_property_name
+          (member_expression
+            object: (identifier)
+            property: (property_identifier)))
+        parameters: (formal_parameters)
+        body: (statement_block)))))
+
+==========================================================
+A type member name before a line-broken parameter list names a method
+:language(typescript)
+:language(tsx)
+==========================================================
+
+interface I {
+  a
+  (): void
+  'b'
+  <T>(): T
+  [k]
+  (x: number): void
+  c: T
+  (): void
+}
+
+---
+
+(program
+  (interface_declaration
+    name: (type_identifier)
+    body: (interface_body
+      (method_signature
+        name: (property_identifier)
+        parameters: (formal_parameters)
+        return_type: (type_annotation
+          (predefined_type)))
+      (method_signature
+        name: (string
+          (string_fragment))
+        type_parameters: (type_parameters
+          (type_parameter
+            name: (type_identifier)))
+        parameters: (formal_parameters)
+        return_type: (type_annotation
+          (type_identifier)))
+      (method_signature
+        name: (computed_property_name
+          (identifier))
+        parameters: (formal_parameters
+          (required_parameter
+            pattern: (identifier)
+            type: (type_annotation
+              (predefined_type))))
+        return_type: (type_annotation
+          (predefined_type)))
+      (property_signature
+        name: (property_identifier)
+        type: (type_annotation
+          (type_identifier)))
+      (call_signature
+        parameters: (formal_parameters)
+        return_type: (type_annotation
+          (predefined_type))))))
