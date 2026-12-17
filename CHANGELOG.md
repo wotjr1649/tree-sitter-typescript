@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-17
+
 ### Fixed
 
 - Error recovery after a block-bodied arrow used as an operand on its line no longer runs into the next line (#65),
@@ -834,6 +836,7 @@ renamed. Schema additions: a `type_arguments` child of `member_expression`, the 
     `ucrtbase.dll` and 0 in `msvcrt.dll`.)
   - `test/examples/known-failures.txt`: no entry cleared.
 
+[5.1.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v5.0.0...v5.1.0
 [5.0.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v4.0.0...v5.0.0
 [4.0.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.5.0...v4.0.0
 [3.5.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.4.0...v3.5.0
