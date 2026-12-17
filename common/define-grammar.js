@@ -30,6 +30,8 @@ module.exports = function defineGrammar(dialect) {
       // Never produced: the scanner only reads whether it is valid. After the type of an as or satisfies expression,
       // '[', '(' or a template on a new line starts a new statement (`v as Y⏎[a];`), as in tsc.
       $._assertion_type_end,
+      // Zero-width, before the type arguments of a type reference: tsc reads them only with no line break before '<'.
+      $._type_arguments_start,
     ]),
 
     supertypes: ($, previous) => previous.concat([
@@ -130,7 +132,6 @@ module.exports = function defineGrammar(dialect) {
       [$.primary_expression, $.literal_type, $.rest_pattern],
       [$.primary_expression, $.predefined_type, $.rest_pattern],
       [$.primary_expression, $.primary_type],
-      [$.primary_expression, $.generic_type],
       [$.primary_expression, $.predefined_type],
       [$.primary_expression, $.pattern, $.primary_type],
       [$._parameter_name, $.primary_type],
@@ -704,7 +705,7 @@ module.exports = function defineGrammar(dialect) {
 
       implements_clause: $ => seq(
         'implements',
-        commaSep1($.type),
+        commaSep1(choice($.type, alias($._heritage_generic_type, $.generic_type))),
       ),
 
       ambient_declaration: $ => seq(
@@ -793,6 +794,7 @@ module.exports = function defineGrammar(dialect) {
           $._type_identifier,
           $.nested_type_identifier,
           $.generic_type,
+          alias($._heritage_generic_type, $.generic_type),
         ))),
       ),
 
@@ -1030,6 +1032,16 @@ module.exports = function defineGrammar(dialect) {
           $._type_identifier,
           $.nested_type_identifier,
         )),
+        $._type_arguments_start,
+        field('type_arguments', $.type_arguments),
+      )),
+
+      // A heritage type is an expression with type arguments, which tsc reads after a line break too.
+      _heritage_generic_type: $ => prec('call', seq(
+        field('name', choice(
+          $._type_identifier,
+          $.nested_type_identifier,
+        )),
         field('type_arguments', $.type_arguments),
       )),
 
@@ -1113,6 +1125,7 @@ module.exports = function defineGrammar(dialect) {
           alias($._type_query_member_expression, $.member_expression),
           alias($._type_query_subscript_expression, $.subscript_expression),
         )),
+        $._type_arguments_start,
         field('type_arguments', $.type_arguments),
       ),
       type_query: $ => prec.right(seq(

@@ -19,7 +19,7 @@
   "encoding": "utf-8",
   "offsets": "UTF-8 byte offsets",
   "cases_file": "cases.jsonl",
-  "cases_sha256": "45d4e0d0c73a0470bd0de7e4b6e5987cfcdffd62b43240daf2da1ff1ea44b890",
+  "cases_sha256": "6dc632dc7bc37f04b51cb0cc9d6b545cb9aadb7695dc46b46137af90e392456a",
   "runner": "run.mjs",
   "runner_sha256": "4a0e50961400759806b5b18e61a8e78488d788e08bab79898a01b96b6d1ba684"
  },
@@ -11683,6 +11683,523 @@
   {
    "id": "assertion-type-newline/qualified-name.tsx",
    "sha256": "50681256e6ef16669ee3bf8b91b89ea6b48cc04720dc8f381ef1edb6137a98d1",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/fnparam.ts",
+   "sha256": "5d2be0921b7027b91a5394059bcfbffb67abc29350abe27dc0ecdb60bee37303",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005,
+    1109,
+    1128,
+    1109
+   ],
+   "at": 19
+  },
+  {
+   "id": "type-arguments-line-break/fnparam.tsx",
+   "sha256": "5d2be0921b7027b91a5394059bcfbffb67abc29350abe27dc0ecdb60bee37303",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005,
+    1109,
+    1128,
+    1109
+   ],
+   "at": 19
+  },
+  {
+   "id": "type-arguments-line-break/param.ts",
+   "sha256": "209c78fe25f7e2743969c505c5b805b4a382104e0cfb19f35b5d21e889f6d319",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005,
+    1109
+   ],
+   "at": 20
+  },
+  {
+   "id": "type-arguments-line-break/param.tsx",
+   "sha256": "209c78fe25f7e2743969c505c5b805b4a382104e0cfb19f35b5d21e889f6d319",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005,
+    1109
+   ],
+   "at": 20
+  },
+  {
+   "id": "type-arguments-line-break/tuple.ts",
+   "sha256": "1a7140e7a1b7c15ca9a08e9b6db761aaabc8a96c8b32804299a8d6c20edc60df",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005
+   ],
+   "at": 16
+  },
+  {
+   "id": "type-arguments-line-break/tuple.tsx",
+   "sha256": "1a7140e7a1b7c15ca9a08e9b6db761aaabc8a96c8b32804299a8d6c20edc60df",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005
+   ],
+   "at": 16
+  },
+  {
+   "id": "type-arguments-line-break/typearg.ts",
+   "sha256": "d15d3c21082dcdbc947c92941d1a69fd60e7d022961536a2e52626772b7d36e0",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1109,
+    1109
+   ],
+   "at": 27
+  },
+  {
+   "id": "type-arguments-line-break/typearg.tsx",
+   "sha256": "d15d3c21082dcdbc947c92941d1a69fd60e7d022961536a2e52626772b7d36e0",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    17008,
+    1382,
+    1005
+   ],
+   "at": 27
+  },
+  {
+   "id": "type-arguments-line-break/constraint.ts",
+   "sha256": "a2f4d21f552d45b3b71ed78d2595df60c8f35273ece51e10841f3139f5939bab",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1109,
+    1109,
+    1005
+   ],
+   "at": 27
+  },
+  {
+   "id": "type-arguments-line-break/constraint.tsx",
+   "sha256": "a2f4d21f552d45b3b71ed78d2595df60c8f35273ece51e10841f3139f5939bab",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    17008,
+    1382,
+    1005
+   ],
+   "at": 27
+  },
+  {
+   "id": "type-arguments-line-break/as-cmp.ts",
+   "sha256": "b8999acb4d4c753161149ba10eff2ee9c4ca9b20c78e1f24a974e567644e3c7a",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/as-cmp.tsx",
+   "sha256": "b8999acb4d4c753161149ba10eff2ee9c4ca9b20c78e1f24a974e567644e3c7a",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/satisfies-cmp.ts",
+   "sha256": "addf1e46c98d5821bd9ba652f78a20ceb8ec82e204c4a059bba744b6e9055e7f",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/satisfies-cmp.tsx",
+   "sha256": "addf1e46c98d5821bd9ba652f78a20ceb8ec82e204c4a059bba744b6e9055e7f",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/union.ts",
+   "sha256": "2c1923660581f5afb9333cacb666c472b028d8e8051b7dda18b34da83b15f1d6",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1109
+   ],
+   "at": 18
+  },
+  {
+   "id": "type-arguments-line-break/nested.ts",
+   "sha256": "e4bd33a4e741f770f1dda81ec871dffdc643f8bfe06d6486a093b001840a39ac",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1109
+   ],
+   "at": 14
+  },
+  {
+   "id": "type-arguments-line-break/nested.tsx",
+   "sha256": "e4bd33a4e741f770f1dda81ec871dffdc643f8bfe06d6486a093b001840a39ac",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    17008,
+    1005
+   ],
+   "at": 14
+  },
+  {
+   "id": "type-arguments-line-break/typeof.ts",
+   "sha256": "a69fa21455c8bb50468650a7e79d8382473abf4b6931990832af7680506a5d8d",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1109
+   ],
+   "at": 19
+  },
+  {
+   "id": "type-arguments-line-break/typeof.tsx",
+   "sha256": "a69fa21455c8bb50468650a7e79d8382473abf4b6931990832af7680506a5d8d",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    17008,
+    1005
+   ],
+   "at": 19
+  },
+  {
+   "id": "type-arguments-line-break/import.ts",
+   "sha256": "07c91a63ee2de4f34b19e4ff9bd371112ed90c64160203a67b0116eaf582df68",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1109
+   ],
+   "at": 24
+  },
+  {
+   "id": "type-arguments-line-break/import.tsx",
+   "sha256": "07c91a63ee2de4f34b19e4ff9bd371112ed90c64160203a67b0116eaf582df68",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    17008,
+    1005
+   ],
+   "at": 24
+  },
+  {
+   "id": "type-arguments-line-break/implements.ts",
+   "sha256": "e2e4f849bf8256f5560ed40080cda4c10f70b527d9016614ff360210bdfcb84b",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/implements.tsx",
+   "sha256": "e2e4f849bf8256f5560ed40080cda4c10f70b527d9016614ff360210bdfcb84b",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/iface-extends.ts",
+   "sha256": "255e50f138f93376dd691d062b4a0c0f01fec26d5fba76db251c59c2f8b1acc3",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/iface-extends.tsx",
+   "sha256": "255e50f138f93376dd691d062b4a0c0f01fec26d5fba76db251c59c2f8b1acc3",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/class-extends.ts",
+   "sha256": "640c5377d8eac5d0a7d6fee49198cf14577de1c3f3b7a99cefe6ab9827836f3c",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/class-extends.tsx",
+   "sha256": "640c5377d8eac5d0a7d6fee49198cf14577de1c3f3b7a99cefe6ab9827836f3c",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/call-expr.ts",
+   "sha256": "d2b0770f7878756788235c88fd9da24c057b60c900a585f1efa94557fd441da3",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/call-expr.tsx",
+   "sha256": "d2b0770f7878756788235c88fd9da24c057b60c900a585f1efa94557fd441da3",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/new-expr.ts",
+   "sha256": "f225bc0b8df8c40c8ccbb2ff7ba998fd16f4964cf8b03b8efb19cd8bfac3c123",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/new-expr.tsx",
+   "sha256": "f225bc0b8df8c40c8ccbb2ff7ba998fd16f4964cf8b03b8efb19cd8bfac3c123",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/same.ts",
+   "sha256": "1131e69adf9e3d53666e98d3c2e0528de346ce51f0021342d42fc73a10fd21d8",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/same.tsx",
+   "sha256": "1131e69adf9e3d53666e98d3c2e0528de346ce51f0021342d42fc73a10fd21d8",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/space.ts",
+   "sha256": "268c5b2867f328fa4d6ff48c9a0e4b6ee1997a9ba734b6128428c10b77524b34",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/space.tsx",
+   "sha256": "268c5b2867f328fa4d6ff48c9a0e4b6ee1997a9ba734b6128428c10b77524b34",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/comment.ts",
+   "sha256": "c8d8924b90cd6f9ffc00b7aa65942585aacfb52c8e785dd1ab2a22356b1968f0",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/comment.tsx",
+   "sha256": "c8d8924b90cd6f9ffc00b7aa65942585aacfb52c8e785dd1ab2a22356b1968f0",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/nl-inside.ts",
+   "sha256": "bc93715396dc476bbf07c4fd1391a83e57c4080c56da4000a6272e98d7a1d023",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/nl-inside.tsx",
+   "sha256": "bc93715396dc476bbf07c4fd1391a83e57c4080c56da4000a6272e98d7a1d023",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/as.ts",
+   "sha256": "0b6854cd3f412a89968d3f7bf0dbabf1e94caa19925c6a87de892de069803ef4",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/as.tsx",
+   "sha256": "0b6854cd3f412a89968d3f7bf0dbabf1e94caa19925c6a87de892de069803ef4",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/as-cmp-space.ts",
+   "sha256": "7629a1de0c5f344a3892aae1a4eac1ab1f7b05243ba4bb1af55c26cb4b083230",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 14
+  },
+  {
+   "id": "type-arguments-line-break/as-cmp-space.tsx",
+   "sha256": "7629a1de0c5f344a3892aae1a4eac1ab1f7b05243ba4bb1af55c26cb4b083230",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 14
+  },
+  {
+   "id": "type-arguments-line-break/arrow-ret.ts",
+   "sha256": "fca29d21539938221cdfff139512bba0725d7d03c000fde935b07933849d6095",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1109
+   ],
+   "at": 20
+  },
+  {
+   "id": "type-arguments-line-break/arrow-ret.tsx",
+   "sha256": "fca29d21539938221cdfff139512bba0725d7d03c000fde935b07933849d6095",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    17008,
+    1382,
+    1005
+   ],
+   "at": 20
+  },
+  {
+   "id": "type-arguments-line-break/cond.ts",
+   "sha256": "5927bae006c58b548e3d5977aa0ae1ff2c2706162be018de3356759ddba2e3e1",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005
+   ],
+   "at": 29
+  },
+  {
+   "id": "type-arguments-line-break/cond.tsx",
+   "sha256": "5927bae006c58b548e3d5977aa0ae1ff2c2706162be018de3356759ddba2e3e1",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1005
+   ],
+   "at": 29
+  },
+  {
+   "id": "type-arguments-line-break/array.ts",
+   "sha256": "31254cfa472de3c8da81241f56e97efb2e7e3a7065452a6a5930bbe926e84b4c",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/keyof.ts",
+   "sha256": "b23327860cb470f0f609f130777358fb7c37e076f8edc1060d206edd0e93c2a9",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    1109
+   ],
+   "at": 22
+  },
+  {
+   "id": "type-arguments-line-break/keyof.tsx",
+   "sha256": "b23327860cb470f0f609f130777358fb7c37e076f8edc1060d206edd0e93c2a9",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005,
+    17008,
+    1005
+   ],
+   "at": 22
+  },
+  {
+   "id": "type-arguments-line-break/decl-asi.ts",
+   "sha256": "c4ff3783fe3cce310ebecdfc99af7067fe360776d438c2c40177fd14e56a637e",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/member.ts",
+   "sha256": "e27386383dac82b4d27cdf61cadfe52bb7c06b77aab2eef129100d4d2213b906",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "type-arguments-line-break/member.tsx",
+   "sha256": "e27386383dac82b4d27cdf61cadfe52bb7c06b77aab2eef129100d4d2213b906",
    "grammar": "tsx",
    "verdict": "accept",
    "codes": [],
