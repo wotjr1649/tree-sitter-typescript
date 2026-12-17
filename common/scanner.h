@@ -438,7 +438,8 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
 
         case '(':
             // A field name can still be the name of a method. A type tail can end here.
-            return !expression && !valid_symbols[BINDING_END] && (!declaration_end || !defer_binding);
+            return !expression && !valid_symbols[BINDING_END] && !valid_symbols[TYPE_MEMBER_NAME_END] &&
+                   (!declaration_end || !defer_binding);
         case '`':
             return declaration_end && !defer_binding;
         case ',':
