@@ -46,6 +46,7 @@ enum TokenType {
     LEAVE_SIGNATURE,
     LEXICAL_DECLARATION_BINDING, // Never emitted. Valid after let or const.
     TYPE_MEMBER_NAME_END, // Never emitted. Valid after a type member's name.
+    ASSERTION_TYPE_END, // Never emitted. Valid after the type of an as or satisfies expression.
 };
 
 enum Context {
@@ -490,6 +491,8 @@ static bool ends_before_next_token(TSLexer *lexer, const bool *valid_symbols, AS
     // new statement or member.
     return (valid_symbols[ARROW_FUNCTION_END] && (c == '`' || c == '[' || c == 'i' || c == '(' || c == '+' || c == '-' ||
                                                   c == '<' || c == '.' || c == '?' || (leaving_expression && c == '*'))) ||
+           // tsc ends an as or satisfies type at a line break, and the assertion is no call, subscript or tag operand.
+           (valid_symbols[ASSERTION_TYPE_END] && (c == '[' || c == '(' || c == '`')) ||
            (valid_symbols[POSTFIX_UPDATE_END] && c == '`');
 }
 

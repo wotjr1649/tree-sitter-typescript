@@ -27,6 +27,9 @@ module.exports = function defineGrammar(dialect) {
       // Never produced: the scanner only reads whether it is valid. After a type member's name, '<' on a new line
       // starts the method's type parameters (`a⏎<T>(): void`); after a type it starts a new member.
       $._type_member_name_end,
+      // Never produced: the scanner only reads whether it is valid. After the type of an as or satisfies expression,
+      // '[', '(' or a template on a new line starts a new statement (`v as Y⏎[a];`), as in tsc.
+      $._assertion_type_end,
     ]),
 
     supertypes: ($, previous) => previous.concat([
@@ -648,12 +651,14 @@ module.exports = function defineGrammar(dialect) {
         $.expression,
         'as',
         choice('const', $.type),
+        optional($._assertion_type_end),
       )),
 
       satisfies_expression: $ => prec.left('binary', seq(
         $.expression,
         'satisfies',
         $.type,
+        optional($._assertion_type_end),
       )),
 
       binary_expression: ($, previous) => choice(

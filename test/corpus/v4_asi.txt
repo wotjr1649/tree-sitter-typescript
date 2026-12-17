@@ -283,3 +283,44 @@ h = () => c
           function: (identifier)
           arguments: (arguments
             (identifier)))))))
+
+==========================================================
+A line-broken bracket or parenthesis after an as or satisfies type starts a statement
+:language(typescript)
+:language(tsx)
+==========================================================
+
+x = v as Y
+[a, b].forEach(f)
+y = w satisfies Z
+(g)()
+
+---
+
+(program
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (as_expression
+        (identifier)
+        (type_identifier))))
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (array
+          (identifier)
+          (identifier))
+        property: (property_identifier))
+      arguments: (arguments
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (satisfies_expression
+        (identifier)
+        (type_identifier))))
+  (expression_statement
+    (call_expression
+      function: (parenthesized_expression
+        (identifier))
+      arguments: (arguments))))

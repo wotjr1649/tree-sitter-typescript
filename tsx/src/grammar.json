@@ -10768,6 +10768,18 @@
                 "name": "type"
               }
             ]
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_assertion_type_end"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           }
         ]
       }
@@ -10789,6 +10801,18 @@
           {
             "type": "SYMBOL",
             "name": "type"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_assertion_type_end"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           }
         ]
       }
@@ -15896,6 +15920,10 @@
     {
       "type": "SYMBOL",
       "name": "_type_member_name_end"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_assertion_type_end"
     }
   ],
   "inline": [
