@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-17
+
 ### Changed
 
 - BREAKING: a type member's name before a line-broken `(` names a method signature, as in `tsc` (its declaration
@@ -776,6 +778,7 @@ renamed. Schema additions: a `type_arguments` child of `member_expression`, the 
     `ucrtbase.dll` and 0 in `msvcrt.dll`.)
   - `test/examples/known-failures.txt`: no entry cleared.
 
+[4.0.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.5.0...v4.0.0
 [3.5.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.2.0...v3.3.0
