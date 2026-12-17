@@ -67,6 +67,8 @@ enum {
     // Scope depths fit below the serialized flags.
     ASI_PENDING = 0x4000,
     DECLARATION_PENDING = 0x1000,
+    // No other path sets both bits: recovery from _arrow_body_operand may end its statement at a line break.
+    ARROW_RECOVERY = ASI_PENDING | DECLARATION_PENDING,
     SCOPE_BYTES = TREE_SITTER_SERIALIZATION_BUFFER_SIZE - SCOPE_HEADER_SIZE,
 };
 
@@ -873,7 +875,19 @@ static bool at_concise_body_end(TSLexer *lexer) {
 
 static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     Scanner *scanner = payload;
-    if (valid_symbols[ERROR_RECOVERY]) return false;
+    if (valid_symbols[ERROR_RECOVERY]) {
+        // Recovery ignores an empty token that leaves the state unchanged; clearing the flag changes it.
+        if (scanner->pending_token != ARROW_RECOVERY) return false;
+        lexer->mark_end(lexer);
+        ASITrivia trivia = {0};
+        scan_asi_trivia(lexer, &trivia, false, RANGE_IGNORE);
+        // A comment before the line break is lexed first; the next call starts after it.
+        if (!trivia.newline || (trivia.comment && !trivia.leading_non_cr_break)) return false;
+        scanner->pending_token = 0;
+        lexer->result_symbol = AUTOMATIC_SEMICOLON;
+        return true;
+    }
+    if (scanner->pending_token == ARROW_RECOVERY) scanner->pending_token = 0;
     if (valid_symbols[TEMPLATE_CHARS]) {
         if (valid_symbols[AUTOMATIC_SEMICOLON]) {
             return false;
@@ -910,6 +924,8 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
         if (trivia.newline || next == ASI_END || (next == ASI_NEXT_TOKEN && at_concise_body_end(lexer))) {
             return leave_context(scanner, lexer, LEAVE_ARROW_BODY);
         }
+        // Recovery from this error may end the statement at the next line break.
+        scanner->pending_token = ARROW_RECOVERY;
         lexer->result_symbol = ARROW_BODY_OPERAND;
         return true;
     }
