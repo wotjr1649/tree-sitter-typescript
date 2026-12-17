@@ -19,7 +19,7 @@
   "encoding": "utf-8",
   "offsets": "UTF-8 byte offsets",
   "cases_file": "cases.jsonl",
-  "cases_sha256": "3e697ba3ba49862e5e68900b056f383567a8da743ad28953d9b3df638440be8d",
+  "cases_sha256": "8eede56848bb67493496d80e319017b21b49c8368f587974bc55117e36691a97",
   "runner": "run.mjs",
   "runner_sha256": "4a0e50961400759806b5b18e61a8e78488d788e08bab79898a01b96b6d1ba684"
  },
@@ -11271,6 +11271,118 @@
     1128
    ],
    "at": 23
+  },
+  {
+   "id": "async-newline-member/field.ts",
+   "sha256": "de494ae1bc583ef63e0577446d6fa8441eaf900b7f4d6f80452007359146983d",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/field.tsx",
+   "sha256": "de494ae1bc583ef63e0577446d6fa8441eaf900b7f4d6f80452007359146983d",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/method.ts",
+   "sha256": "e999a3a684c7f78106a71767b3334a0fbe2d0fd88095faa59ca66e2002851c59",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/method.tsx",
+   "sha256": "e999a3a684c7f78106a71767b3334a0fbe2d0fd88095faa59ca66e2002851c59",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/instanceof-field.ts",
+   "sha256": "4554224beb92c46ef31836b202f7f3ab716b93f8cc37134e223191c4cb3e795c",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/instanceof-field.tsx",
+   "sha256": "4554224beb92c46ef31836b202f7f3ab716b93f8cc37134e223191c4cb3e795c",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/instanceof-method.ts",
+   "sha256": "d32b0cf9738a09aeb3d5bb50efb11fa5b4d09d952475253a650bb2ead9174aa5",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/instanceof-method.tsx",
+   "sha256": "d32b0cf9738a09aeb3d5bb50efb11fa5b4d09d952475253a650bb2ead9174aa5",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/static-method.ts",
+   "sha256": "96a3366b4d29436a864e594631454d7f07a16f1831bb7e90ca55ae38557d6bb2",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/static-method.tsx",
+   "sha256": "96a3366b4d29436a864e594631454d7f07a16f1831bb7e90ca55ae38557d6bb2",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/bare.ts",
+   "sha256": "3e106ac8eef22efc333ec07d4bbd0a2aac6e618ec7e1c62d99cf1146479c649d",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/bare.tsx",
+   "sha256": "3e106ac8eef22efc333ec07d4bbd0a2aac6e618ec7e1c62d99cf1146479c649d",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/declare-signature.ts",
+   "sha256": "9bcbd4bd8b911308c0b6510b86c749b115d1840d36297ae3b9228dace3b85dcd",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "async-newline-member/declare-signature.tsx",
+   "sha256": "9bcbd4bd8b911308c0b6510b86c749b115d1840d36297ae3b9228dace3b85dcd",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
   }
  ]
 }
