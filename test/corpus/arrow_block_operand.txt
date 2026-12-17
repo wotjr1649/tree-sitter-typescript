@@ -146,3 +146,201 @@ foo; };
             (comment))
           (expression_statement
             (identifier)))))))
+
+==================
+A line break ends a declaration whose block-bodied arrow is a callee
+:language(typescript)
+:language(tsx)
+==================
+
+const e = () => {}()
+let y = 2;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+A line break ends an assignment whose block-bodied arrow is a callee
+:language(typescript)
+:language(tsx)
+==================
+
+x = () => {}()
+let y = 2;
+
+---
+
+(program
+  (expression_statement
+    (identifier)
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+The statement after a block-bodied arrow callee keeps its own line
+:language(typescript)
+:language(tsx)
+==================
+
+const e = () => {}()
+foo();
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments))))
+
+==================
+A comment before the line break after a block-bodied arrow callee
+:language(typescript)
+:language(tsx)
+==================
+
+const e = () => {}() // c
+let y = 2;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block))
+    (comment))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+A class field whose block-bodied arrow is a callee ends at a line break
+:language(typescript)
+:language(tsx)
+==================
+
+class A {
+  f = () => {}()
+  g = 1
+}
+
+---
+
+(program
+  (class_declaration
+    name: (type_identifier)
+    body: (class_body
+      (public_field_definition
+        name: (property_identifier))
+      (ERROR
+        parameters: (formal_parameters)
+        (statement_block))
+      (public_field_definition
+        name: (property_identifier)
+        value: (number)))))
+
+==================
+Two declarations with block-bodied arrow callees end at their line breaks
+:language(typescript)
+:language(tsx)
+==================
+
+const e = () => {}()
+let y = () => {}()
+let z = 3;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+A typed declaration after a block-bodied arrow callee keeps its own line
+:language(typescript)
+:language(tsx)
+==================
+
+const e = (): void => {}()
+let y: number = 2;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      return_type: (type_annotation
+        (predefined_type))
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      type: (type_annotation
+        (predefined_type))
+      value: (number))))
+
+==================
+A line break ends a declaration whose block-bodied arrow takes a non-null assertion
+:language(typescript)
+:language(tsx)
+==================
+
+const e = () => {}!
+let y = 2;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier))
+    (ERROR
+      parameters: (formal_parameters)
+      (statement_block)))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (number))))
