@@ -1,0 +1,93 @@
+==================
+Type arguments after a line break do not continue a parameter type
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+type F = (x: Array
+<string>) => void;
+
+---
+
+(program)
+
+==================
+Type arguments after a line break do not continue a type argument
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+type T = Map<string, Array
+<number>>;
+
+---
+
+(program)
+
+==================
+Type arguments after a line break do not continue a typeof query
+:language(typescript)
+:language(tsx)
+:error
+==================
+
+type Q = (typeof x
+<T>);
+
+---
+
+(program)
+
+==================
+Type arguments after a line break: a comparison after as, heritage clauses and same-line forms
+:language(typescript)
+:language(tsx)
+==================
+
+v as Y
+<T>a;
+class A implements B
+<T> {}
+interface I extends B
+<T> {}
+let x: Array /* c */ <string>;
+
+---
+
+(program
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (as_expression
+          (identifier)
+          (type_identifier))
+        right: (identifier))
+      right: (identifier)))
+  (class_declaration
+    name: (type_identifier)
+    (class_heritage
+      (implements_clause
+        (generic_type
+          name: (type_identifier)
+          type_arguments: (type_arguments
+            (type_identifier)))))
+    body: (class_body))
+  (interface_declaration
+    name: (type_identifier)
+    (extends_type_clause
+      type: (generic_type
+        name: (type_identifier)
+        type_arguments: (type_arguments
+          (type_identifier))))
+    body: (interface_body))
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      type: (type_annotation
+        (generic_type
+          name: (type_identifier)
+          (comment)
+          type_arguments: (type_arguments
+            (predefined_type)))))))
