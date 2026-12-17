@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-17
+
 ### Changed
 
 - BREAKING: `third_party/tree-sitter-javascript/grammar.js` comes from wotjr1649/tree-sitter-javascript v6.0.0,
@@ -818,6 +820,7 @@ renamed. Schema additions: a `type_arguments` child of `member_expression`, the 
     `ucrtbase.dll` and 0 in `msvcrt.dll`.)
   - `test/examples/known-failures.txt`: no entry cleared.
 
+[5.0.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v4.0.0...v5.0.0
 [4.0.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.5.0...v4.0.0
 [3.5.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/wotjr1649/tree-sitter-typescript/compare/v3.3.0...v3.4.0
