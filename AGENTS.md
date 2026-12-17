@@ -36,11 +36,8 @@ nothing from this repository.
   only shrink. A new failure fails CI; a listed file that starts parsing is removed in the same change; a pull
   request that adds a path to the list fails CI unless it also changes `repos.txt`
   (`test/examples/check-known-failures-shrink.sh`). Entries marked
-  `candidate:` are grammar gaps not fixed yet and possible later changes. Known gaps without an entry, both
-  accepted input that `tsc` rejects: type arguments after a line break and a comment (`Array⏎/* c */<T>`), and a
-  block-bodied arrow as the
-  operand of a binary, call, member or conditional expression on the same line or inside brackets
-  (`f(() => {} in x)`, `x = () => {} + 1;`), which needs a change in the vendored JavaScript grammar. Entries marked `not complete TypeScript` are fixture inputs. Moving a pin
+  `candidate:` are grammar gaps not fixed yet and possible later changes. Known gap without an entry: type
+  arguments after a line break and a comment (`Array⏎/* c */<T>`) are accepted although `tsc` rejects them. Entries marked `not complete TypeScript` are fixture inputs. Moving a pin
   updates the list in the same change.
 - Releases are `vMAJOR.MINOR.PATCH` tags with a GitHub Release; the latest is
   `gh release view -R wotjr1649/tree-sitter-typescript`. Record every release in `CHANGELOG.md` (Keep a Changelog).

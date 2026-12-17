@@ -52,7 +52,7 @@ cargo tree -i tree-sitter-typescript
 ```
 
 If you are upgrading from v2, see the [v3 migration guide](docs/migrating-from-2.0.md); from v3, see the
-[v4 migration guide](docs/migrating-from-3.5.md).
+[v4 migration guide](docs/migrating-from-3.5.md); from v4, see the [v5 migration guide](docs/migrating-from-4.0.md).
 
 ## Known limitations
 

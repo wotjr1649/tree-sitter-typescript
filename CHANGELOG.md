@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- BREAKING: `third_party/tree-sitter-javascript/grammar.js` comes from wotjr1649/tree-sitter-javascript v6.0.0,
+  which appends four external tokens after `_context_await` (`_leave_arrow_body`, `_enter_arrow_block`,
+  `_enter_async_arrow_block`, `_arrow_body_operand`); `common/scanner.h` takes them in the same places, before the
+  TypeScript tokens (48 external tokens). `queries/` and `LICENSE` are unchanged.
+- BREAKING: a comment after `async` and before a line break in an arrow body belongs to the expression statement
+  `async`, as in a function body. In `const f = () => { async/* a */⏎/* b */instanceof\u{61}; next(); };` the
+  statement was `[18, 23)` with `/* a */` as its sibling; it is now `[18, 30)` and holds the comment. The oracle
+  case `await-comment-newline/arrow-async-escaped-prefix` and the corpus test "Async before two comments and an
+  escaped identifier" change accordingly. The full CSTs of 17,625 TypeScript and 1,459 TSX inputs (examples, the
+  pinned example repositories and the oracle cases of 4.0.0) change only for this case and for one vscode fixture
+  that is an error before and after. See the [migration guide](docs/migrating-from-4.0.md).
+
 ### Fixed
 
 - Type arguments of a type reference start on the same line, as in `tsc`, which reads them only with no line break
@@ -25,6 +39,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `type_arguments_line_break.txt`. The full CSTs of 19,084 inputs (17,625 parsed as TypeScript, 1,459 as TSX: the
   pinned example repositories, `examples/` and the oracle cases of v4.0.0) are identical to v4.0.0; only the new
   cases change. LR states 9,828 (TypeScript, v4.0.0: 9,766) and 10,386 (TSX, v4.0.0: 10,324); 44 external tokens.
+- A block-bodied arrow function is no operand of a binary, call, member, optional-chain or conditional expression on
+  its line or inside brackets, as in `tsc` (TS1005): `f(() => {} in x);`, `x = () => {}();`, `x = () => {}.a;`,
+  `x = () => {} + 1;`, `x = (a: T): void => {}();`, `x = <T,>(a: T) => {}.b;` and the async forms were accepted
+  and are now errors. The vendored grammar reads an arrow body that starts with `{` as a block and ends it with
+  `_leave_arrow_body`, which the scanner returns only before a line break, the end of input or one of
+  `, : ; ) ] }`. Oracle cases `arrow-block-operand/*`, corpus tests in `arrow_block_operand.txt`. LR states 9,822
+  (TypeScript) and 10,380 (TSX); the TSX main lexer keeps 281 cases and no optimize-off pragma.
 
 ## [4.0.0] - 2026-12-17
 
