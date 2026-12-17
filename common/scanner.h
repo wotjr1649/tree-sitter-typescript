@@ -427,8 +427,8 @@ static bool semicolon_before_next_token(TSLexer *lexer, const bool *valid_symbol
                    !valid_symbols[LEXICAL_DECLARATION_BINDING];
         // A binding ends before a generator or computed member unless its prefix can still continue.
         case '*':
-            return binding_end && !defer_binding && !expression &&
-                   !valid_symbols[GENERATOR_METHOD_CONTINUES];
+            return (binding_end || valid_symbols[FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON]) && !defer_binding &&
+                   !expression && !valid_symbols[GENERATOR_METHOD_CONTINUES];
         case '[':
             return !expression && !valid_symbols[KEYWORD_CONTINUES] && (!binding_end || !defer_binding);
         // tsc reads no type arguments after a line break, but a member name can still take type parameters.

@@ -19,7 +19,7 @@
   "encoding": "utf-8",
   "offsets": "UTF-8 byte offsets",
   "cases_file": "cases.jsonl",
-  "cases_sha256": "737fd339411ee12714d794e5b7f5040a2d12002c2f0880dedafb1246dd82d7db",
+  "cases_sha256": "409b47fd04a4c69516d853ed42c569646bc9f51bf826a8fee9e52a7491cbe518",
   "runner": "run.mjs",
   "runner_sha256": "4a0e50961400759806b5b18e61a8e78488d788e08bab79898a01b96b6d1ba684"
  },
@@ -10668,6 +10668,90 @@
     1109
    ],
    "at": 13
+  },
+  {
+   "id": "signature-star/class.ts",
+   "sha256": "1abe899ff11c9286d91e2d14553b039a4f48b4c50fb498fa1afe84d45ccdf43c",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/class.tsx",
+   "sha256": "1abe899ff11c9286d91e2d14553b039a4f48b4c50fb498fa1afe84d45ccdf43c",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/declare-class.ts",
+   "sha256": "13f80293b9c775c252011000805926a1927bebf919c5e94bf92293acb0bc3c28",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/declare-class.tsx",
+   "sha256": "13f80293b9c775c252011000805926a1927bebf919c5e94bf92293acb0bc3c28",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/computed-generator.ts",
+   "sha256": "458546da8cb1fffdf0587cab4dd04d9b4076d4c4c046a971f76b2ffe3c7f12bc",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/computed-generator.tsx",
+   "sha256": "458546da8cb1fffdf0587cab4dd04d9b4076d4c4c046a971f76b2ffe3c7f12bc",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/no-return-type.ts",
+   "sha256": "6160f84b10e888fe6a7e3e63edd64703ffbb3131b100bb5f36ab68f3bd4e0ed4",
+   "grammar": "typescript",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/no-return-type.tsx",
+   "sha256": "6160f84b10e888fe6a7e3e63edd64703ffbb3131b100bb5f36ab68f3bd4e0ed4",
+   "grammar": "tsx",
+   "verdict": "accept",
+   "codes": [],
+   "at": null
+  },
+  {
+   "id": "signature-star/multiplication.ts",
+   "sha256": "53a4558fda455b6f6fffb997095e485ed4c54be8fd9e85b598de3751360ea574",
+   "grammar": "typescript",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 21
+  },
+  {
+   "id": "signature-star/multiplication.tsx",
+   "sha256": "53a4558fda455b6f6fffb997095e485ed4c54be8fd9e85b598de3751360ea574",
+   "grammar": "tsx",
+   "verdict": "syntax",
+   "codes": [
+    1005
+   ],
+   "at": 21
   }
  ]
 }
